@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -179,7 +191,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 }
 </style>
 <style>:root{--amber:#AE5A29;--amber-dk:#84451F;--clay:#84451F;--on-accent:#FFFFFF;--soft:#EFD6C8}</style>
-<meta name="prs-build" content="9e1d03aa392441bea7b80ad1b6f164cf">
+<meta name="prs-build" content="a29f86ad38484cc188c339215628cb73">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">La Tia Mexican Restaurant</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at La Tia Mexican Restaurant"></div>
@@ -198,7 +210,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>La Tia Mexican Restaurant</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">Mexican in Lafayette — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
@@ -216,26 +228,42 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   <p>La Tia Mexican Restaurant already has the food people come back for — 775 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Lafayette</h2><div class="review-grid"><blockquote>"Really great atmosphere great servers great food. Five stars will give more if I could."<footer>— Romeo, Google review</footer></blockquote><blockquote>"Love this place. The staff is always very friendly and welcoming. The food is great and the prices are extremely reasonable."<footer>— kindly, Google review</footer></blockquote></div></div></section>
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Milanesa</b><span>named in 1 recent Google review</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="mexican"><div class="scratch-prize"><small>You won</small><b>Free milanesa</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="mexican"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="La Tia Mexican Restaurant dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="La Tia Mexican Restaurant dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="La Tia Mexican Restaurant dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>APPETIZERS</h3><div class="item"><div class="what"><b>Bean Dip</b></div><span class="price">$4.50</span><button class="add" type="button" data-name="Bean Dip" data-cents="450">Add</button></div><div class="item"><div class="what"><b>Cheese Dip</b></div><span class="price">$4.25</span><button class="add" type="button" data-name="Cheese Dip" data-cents="425">Add</button></div><div class="item"><div class="what"><b>Chorizo Dip</b></div><span class="price">$5.25</span><button class="add" type="button" data-name="Chorizo Dip" data-cents="525">Add</button></div><div class="item"><div class="what"><b>Ranchero Dip</b><small>A combination of steak, chicken, shrimp and chorizo with cheese sauce</small></div><span class="price">$7.99</span><button class="add" type="button" data-name="Ranchero Dip" data-cents="799">Add</button></div><div class="item"><div class="what"><b>Beef Dip</b></div><span class="price">$4.99</span><button class="add" type="button" data-name="Beef Dip" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Guacamole Dip</b></div><span class="price">$4.25</span><button class="add" type="button" data-name="Guacamole Dip" data-cents="425">Add</button></div><div class="item"><div class="what"><b>Guacamole Casero</b></div><span class="price">$6.99</span><button class="add" type="button" data-name="Guacamole Casero" data-cents="699">Add</button></div><div class="item"><div class="what"><b>Spinach Dip</b></div><span class="price">$5.75</span><button class="add" type="button" data-name="Spinach Dip" data-cents="575">Add</button></div><div class="item"><div class="what"><b>Special Dip</b><small>A combination of refried beans, cheese dip, pico de gallo and jalapeños.</small></div><span class="price">$4.99</span><button class="add" type="button" data-name="Special Dip" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Stuffed Jalapeños</b><small>5 Pickled jalapeños stuffed with cheese and wrapped in bacon. Served with sour cream.</small></div><span class="price">$5.75</span><button class="add" type="button" data-name="Stuffed Jalapeños" data-cents="575">Add</button></div><div class="item"><div class="what"><b>Texas Cheese Fries</b></div><span class="price">$4.99</span><button class="add" type="button" data-name="Texas Cheese Fries" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Cheeseburger and French Fries</b><small>6 oz. big rounder, lettuce and tomato.</small></div><span class="price">$8.25</span><button class="add" type="button" data-name="Cheeseburger and French Fries" data-cents="825">Add</button></div><div class="item"><div class="what"><b>Chicken Strips and French Fries</b></div><span class="price">$8.25</span><button class="add" type="button" data-name="Chicken Strips and French Fries" data-cents="825">Add</button></div></div><div class="menu-sec"><h3>SIDE ORDERS</h3><div class="item"><div class="what"><b>Mexican Rice</b></div><span class="price">$2.50</span><button class="add" type="button" data-name="Mexican Rice" data-cents="250">Add</button></div><div class="item"><div class="what"><b>Rice &amp; Cheese</b></div><span class="price">$4.25</span><button class="add" type="button" data-name="Rice &amp; Cheese" data-cents="425">Add</button></div><div class="item"><div class="what"><b>Refried Beans</b></div><span class="price">$2.50</span><button class="add" type="button" data-name="Refried Beans" data-cents="250">Add</button></div><div class="item"><div class="what"><b>Extra Chips</b></div><span class="price">$2.50</span><button class="add" type="button" data-name="Extra Chips" data-cents="250">Add</button></div><div class="item"><div class="what"><b>Large Salsa</b></div><span class="price">$3.99</span><button class="add" type="button" data-name="Large Salsa" data-cents="399">Add</button></div><div class="item"><div class="what"><b>Shredded Cheese</b></div><span class="price">$1.25</span><button class="add" type="button" data-name="Shredded Cheese" data-cents="125">Add</button></div><div class="item"><div class="what"><b>Tomatillo Sauce</b></div><span class="price">$1.25</span><button class="add" type="button" data-name="Tomatillo Sauce" data-cents="125">Add</button></div><div class="item"><div class="what"><b>Steam or Grilled Vegetables</b></div><span class="price">$4.75</span><button class="add" type="button" data-name="Steam or Grilled Vegetables" data-cents="475">Add</button></div><div class="item"><div class="what"><b>Order of Grilled Chicken</b></div><span class="price">$6.75</span><button class="add" type="button" data-name="Order of Grilled Chicken" data-cents="675">Add</button></div><div class="item"><div class="what"><b>Order of Grilled Steak</b></div><span class="price">$6.75</span><button class="add" type="button" data-name="Order of Grilled Steak" data-cents="675">Add</button></div><div class="item"><div class="what"><b>Order of Grilled Shrimp</b><small>12 shrimp</small></div><span class="price">$7.99</span><button class="add" type="button" data-name="Order of Grilled Shrimp" data-cents="799">Add</button></div><div class="item"><div class="what"><b>French Fries</b></div></div><div class="item"><div class="what"><b>Tortillas</b></div></div><div class="item"><div class="what"><b>Pico de Gallo</b></div></div><div class="item"><div class="what"><b>Sour Cream</b></div></div><div class="item"><div class="what"><b>Diced Onions</b></div><span class="price">$1.25</span><button class="add" type="button" data-name="Diced Onions" data-cents="125">Add</button></div><div class="item"><div class="what"><b>Lettuce</b></div><span class="price">$1.25</span><button class="add" type="button" data-name="Lettuce" data-cents="125">Add</button></div><div class="item"><div class="what"><b>Jalapeños</b></div><span class="price">$1.25</span><button class="add" type="button" data-name="Jalapeños" data-cents="125">Add</button></div><div class="item"><div class="what"><b>Chile Toreado</b></div><span class="price">$2.99</span><button class="add" type="button" data-name="Chile Toreado" data-cents="299">Add</button></div><div class="item"><div class="what"><b>Avocado</b></div><span class="price">$2.75</span><button class="add" type="button" data-name="Avocado" data-cents="275">Add</button></div><div class="item"><div class="what"><b>Grilled Sliced Jalapeños</b></div><span class="price">$2.99</span><button class="add" type="button" data-name="Grilled Sliced Jalapeños" data-cents="299">Add</button></div></div><div class="menu-sec"><h3>NACHOS</h3><div class="item"><div class="what"><b>Cheese Nachos</b></div><span class="price">$6.25</span><button class="add" type="button" data-name="Cheese Nachos" data-cents="625">Add</button></div><div class="item"><div class="what"><b>Bean Nachos</b></div><span class="price">$6.75</span><button class="add" type="button" data-name="Bean Nachos" data-cents="675">Add</button></div><div class="item"><div class="what"><b>Beef or Chicken Nachos</b></div><span class="price">$7.75</span><button class="add" type="button" data-name="Beef or Chicken Nachos" data-cents="775">Add</button></div><div class="item"><div class="what"><b>Nachos Supreme</b><small>A bed of nacho chips topped with ground beef, chicken and beans, then covered with lettuce, tomatoes, guacamole and sour</small></div><span class="price">$9.25</span><button class="add" type="button" data-name="Nachos Supreme" data-cents="925">Add</button></div><div class="item"><div class="what"><b>Nachos Fajitas</b><small>Fajita - Style chicken or steak cooked with grilled onions, bell peppers and tomatoes, topped with creamy nacho cheese s</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="Nachos Fajitas" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Texas Nachos</b></div><span class="price">$12.99</span><button class="add" type="button" data-name="Texas Nachos" data-cents="1299">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="La Tia Mexican Restaurant dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="La Tia Mexican Restaurant dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="La Tia Mexican Restaurant dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from La Tia Mexican Restaurant on this website and pick it up at 100 State Rte 52.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and La Tia Mexican Restaurant gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
@@ -245,7 +273,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <ul class="hours-table"><li><span>Monday – Thursday</span><span>10:30 AM – 9:00 PM</span></li><li><span>Friday – Saturday</span><span>10:30 AM – 10:00 PM</span></li><li><span>Sunday</span><span>10:30 AM – 9:00 PM</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>100 State Rte 52</p>
       <p style="margin-top:12px"><a href="tel:6156666868">(615) 666-6868</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/La%20Tia%20Mexican%20Restaurant%20100%20State%20Rte%2052%20Lafayette">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/La%20Tia%20Mexican%20Restaurant%20100%20State%20Rte%2052%20Lafayette">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of La Tia Mexican Restaurant" src="https://maps.google.com/maps?q=La+Tia+Mexican+Restaurant+100+State+Rte+52+Lafayette&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:6156666868">Call</a>
 </nav>
 <script>

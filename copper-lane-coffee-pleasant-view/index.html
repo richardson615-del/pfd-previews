@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -179,7 +191,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 }
 </style>
 <style>:root{--amber:#956A23;--amber-dk:#6B4D19;--clay:#6B4D19;--on-accent:#FFFFFF;--soft:#EFE0C8}</style>
-<meta name="prs-build" content="e053e9aca8984398a5a6e1b53b2f8491">
+<meta name="prs-build" content="8729ceea6b784845afd6f2d9fa14e2db">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">Copper Lane Coffee</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at Copper Lane Coffee"></div>
@@ -198,11 +210,11 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>Copper Lane Coffee</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">Coffee Shop in Pleasant View — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>4.9★</b><span>25 Google<br>reviews</span></div>
+  <div class="seal"><b>4.9★</b><span>26 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>1000 Civic Ct</b>Pleasant View</div>
@@ -213,29 +225,45 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Pleasant View. Ordered in two taps.</h2>
-  <p>Copper Lane Coffee already has the food people come back for — 25 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>Copper Lane Coffee already has the food people come back for — 26 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Pleasant View</h2><div class="review-grid"><blockquote>"This coffee shop is so cute and SO good. If you ever pass it then definitely come in to try their amazing coffee!"<footer>— Kylie, Google review</footer></blockquote><blockquote>"We recently hosted my Bridal Shower at Copper Lane Coffee and we couldn’t have received better service. The coffee was delicious and the shop is just so cute."<footer>— Savannah, Google review</footer></blockquote></div></div></section>
 
 
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="coffee"><div class="scratch-prize"><small>You won</small><b>Free Espresso (Single)</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="coffee"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="Copper Lane Coffee dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Copper Lane Coffee dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Copper Lane Coffee dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>Espresso Classics</h3><div class="item"><div class="what"><b>Espresso (Single)</b><small>12 oz</small></div><span class="price">$2.50</span><button class="add" type="button" data-name="Espresso (Single)" data-cents="250">Add</button></div><div class="item"><div class="what"><b>Espresso (Double)</b><small>12 oz</small></div><span class="price">$3.50</span><button class="add" type="button" data-name="Espresso (Double)" data-cents="350">Add</button></div><div class="item"><div class="what"><b>Americano (Hot)</b><small>12 oz 3.75, 16 oz 4.25, 24 oz 4.75</small></div><span class="price">$3.75</span><button class="add" type="button" data-name="Americano (Hot)" data-cents="375">Add</button></div><div class="item"><div class="what"><b>Americano (Iced)</b><small>12 oz 4.00, 16 oz 4.50, 24 oz 5.00</small></div><span class="price">$4.00</span><button class="add" type="button" data-name="Americano (Iced)" data-cents="400">Add</button></div><div class="item"><div class="what"><b>Cortado</b><small>12 oz</small></div><span class="price">$4.50</span><button class="add" type="button" data-name="Cortado" data-cents="450">Add</button></div><div class="item"><div class="what"><b>Cappuccino</b><small>12 oz 4.75, 16 oz 5.25, 24 oz 5.75</small></div><span class="price">$4.75</span><button class="add" type="button" data-name="Cappuccino" data-cents="475">Add</button></div><div class="item"><div class="what"><b>Plain Latte</b><small>12 oz 4.75, 16 oz 5.50, 24 oz 6.25</small></div><span class="price">$4.75</span><button class="add" type="button" data-name="Plain Latte" data-cents="475">Add</button></div><div class="item"><div class="what"><b>Vanilla Latte</b><small>12 oz 5.25, 16 oz 5.95, 24 oz 6.75</small></div><span class="price">$5.25</span><button class="add" type="button" data-name="Vanilla Latte" data-cents="525">Add</button></div><div class="item"><div class="what"><b>Caramel Latte</b><small>12 oz 5.25, 16 oz 5.95, 24 oz 6.75</small></div><span class="price">$5.25</span><button class="add" type="button" data-name="Caramel Latte" data-cents="525">Add</button></div><div class="item"><div class="what"><b>Mocha</b><small>12 oz 5.75, 16 oz 6.45, 24 oz 7.25</small></div><span class="price">$5.75</span><button class="add" type="button" data-name="Mocha" data-cents="575">Add</button></div><div class="item"><div class="what"><b>Cuban Latte</b><small>(4 shots) 12 oz 5.75, 16 oz 6.50, 24 oz 7.25</small></div><span class="price">$5.75</span><button class="add" type="button" data-name="Cuban Latte" data-cents="575">Add</button></div></div><div class="menu-sec"><h3>Tea &amp; More</h3><div class="item"><div class="what"><b>Chai Latte</b><small>12 oz 5.25, 16 oz 5.95, 24 oz 6.50</small></div><span class="price">$5.25</span><button class="add" type="button" data-name="Chai Latte" data-cents="525">Add</button></div><div class="item"><div class="what"><b>Dirty Chai</b><small>12 oz 5.25, 16 oz 5.95, 24 oz 6.50; add espresso shot + 1.25</small></div><span class="price">$5.25</span><button class="add" type="button" data-name="Dirty Chai" data-cents="525">Add</button></div><div class="item"><div class="what"><b>Matcha Latte</b><small>12 oz 5.50, 16 oz 6.25, 24 oz 6.75</small></div><span class="price">$5.50</span><button class="add" type="button" data-name="Matcha Latte" data-cents="550">Add</button></div><div class="item"><div class="what"><b>London Fog</b><small>12 oz 4.75, 16 oz 5.50, 24 oz 6.25</small></div><span class="price">$4.75</span><button class="add" type="button" data-name="London Fog" data-cents="475">Add</button></div><div class="item"><div class="what"><b>Hot Chocolate</b></div></div><div class="item"><div class="what"><b>Steamed Milk</b><small>12 oz 3.25, 16 oz 3.75</small></div><span class="price">$3.25</span><button class="add" type="button" data-name="Steamed Milk" data-cents="325">Add</button></div></div><div class="menu-sec"><h3>Cold Favorites</h3><div class="item"><div class="what"><b>Cold Brew</b><small>12 oz 5.50, 16 oz 5.75, 24 oz 6.25</small></div><span class="price">$5.50</span><button class="add" type="button" data-name="Cold Brew" data-cents="550">Add</button></div><div class="item"><div class="what"><b>Iced Latte</b><small>12 oz 5.00, 16 oz 5.50, 24 oz 6.00</small></div><span class="price">$5.00</span><button class="add" type="button" data-name="Iced Latte" data-cents="500">Add</button></div><div class="item"><div class="what"><b>Iced Vanilla Latte</b><small>12 oz 5.25, 16 oz 5.95, 24 oz 6.45</small></div><span class="price">$5.25</span><button class="add" type="button" data-name="Iced Vanilla Latte" data-cents="525">Add</button></div><div class="item"><div class="what"><b>Iced Caramel Latte</b><small>12 oz 5.25, 16 oz 5.95, 24 oz 6.45</small></div><span class="price">$5.25</span><button class="add" type="button" data-name="Iced Caramel Latte" data-cents="525">Add</button></div><div class="item"><div class="what"><b>Shaken Espresso</b><small>12 oz 5.95, 16 oz 6.65, 24 oz 7.25</small></div><span class="price">$5.95</span><button class="add" type="button" data-name="Shaken Espresso" data-cents="595">Add</button></div><div class="item"><div class="what"><b>Brown Sugar Oat Cream Shaken Espresso</b><small>12 oz 5.95, 16 oz 6.65</small></div><span class="price">$5.95</span><button class="add" type="button" data-name="Brown Sugar Oat Cream Shaken Espresso" data-cents="595">Add</button></div></div><div class="menu-sec"><h3>Birdie&#x27;s Favorites</h3><div class="item"><div class="what"><b>Cozy Birdie</b><small>biscoff butter and vanilla bean with cold foam; 16 oz 6.25, 24 oz 6.95</small></div><span class="price">$6.25</span><button class="add" type="button" data-name="Cozy Birdie" data-cents="625">Add</button></div><div class="item"><div class="what"><b>Honey Bear Latte</b><small>honey, brown sugar, &amp; cinnamon; 16 oz 6.25, 24 oz 6.95</small></div><span class="price">$6.25</span><button class="add" type="button" data-name="Honey Bear Latte" data-cents="625">Add</button></div><div class="item"><div class="what"><b>Shaken Espresso</b><small>brown sugar, oats, vanilla, &amp; cinnamon shaken espresso; 16 oz 5.95, 24 oz 6.65</small></div><span class="price">$5.95</span><button class="add" type="button" data-name="Shaken Espresso" data-cents="595">Add</button></div><div class="item"><div class="what"><b>Cookie Butter Latte</b><small>cookie butter sauce, vanilla, &amp; brown sugar; 6.25, 6.95</small></div><span class="price">$6.25</span><button class="add" type="button" data-name="Cookie Butter Latte" data-cents="625">Add</button></div><div class="item"><div class="what"><b>Oatmeal Cookie Shaken Espresso</b><small>brown sugar, oats, vanilla, &amp; cinnamon shaken espresso; 5.95, 6.65</small></div><span class="price">$5.95</span><button class="add" type="button" data-name="Oatmeal Cookie Shaken Espresso" data-cents="595">Add</button></div></div><div class="menu-sec"><h3>Lane Favorites</h3><div class="item"><div class="what"><b>Mimi&#x27;s Favorite</b><small>a classic go-to, just the way you like it; 12 oz 6.25, 16 oz 6.95, 24 oz 7.50</small></div><span class="price">$6.25</span><button class="add" type="button" data-name="Mimi&#x27;s Favorite" data-cents="625">Add</button></div><div class="item"><div class="what"><b>Rusty Rose</b><small>rose syrup, vanilla, &amp; cardamom cold foam; 12 oz 6.50, 16 oz 7.25, 24 oz 7.85</small></div><span class="price">$6.50</span><button class="add" type="button" data-name="Rusty Rose" data-cents="650">Add</button></div></div><div class="menu-sec"><h3>Fresh Baked</h3><div class="item"><div class="what"><b>Homemade Strawberry Pop-Tart</b><small>buttery, flaky, &amp; filled with homemade berry jam</small></div><span class="price">$6.00</span><button class="add" type="button" data-name="Homemade Strawberry Pop-Tart" data-cents="600">Add</button></div><div class="item"><div class="what"><b>Gluten-Free, Dairy-Free Banana Bread</b><small>moist, cozy, &amp; perfectly spiced with love</small></div><span class="price">$4.95</span><button class="add" type="button" data-name="Gluten-Free, Dairy-Free Banana Bread" data-cents="495">Add</button></div></div><div class="menu-sec"><h3>Take Copper Lane Home</h3><div class="item"><div class="what"><b>Copper Lane Coffee Beans</b><small>12 oz bag | whole bean or ground</small></div><span class="price">$25.00</span><button class="add" type="button" data-name="Copper Lane Coffee Beans" data-cents="2500">Add</button></div></div><div class="menu-sec"><h3>Add-Ons</h3><div class="item"><div class="what"><b>Alternative Milk</b></div><span class="price">$0.50</span><button class="add" type="button" data-name="Alternative Milk" data-cents="50">Add</button></div><div class="item"><div class="what"><b>Extra Shot</b></div><span class="price">$1.25</span><button class="add" type="button" data-name="Extra Shot" data-cents="125">Add</button></div><div class="item"><div class="what"><b>Sweet Cream Cold Foam</b></div><span class="price">$1.25</span><button class="add" type="button" data-name="Sweet Cream Cold Foam" data-cents="125">Add</button></div><div class="item"><div class="what"><b>Extra Syrup</b></div><span class="price">$0.75</span><button class="add" type="button" data-name="Extra Syrup" data-cents="75">Add</button></div><div class="item"><div class="what"><b>Extra Sauce / Drizzle</b></div><span class="price">$0.75</span><button class="add" type="button" data-name="Extra Sauce / Drizzle" data-cents="75">Add</button></div></div><div class="menu-sec"><h3>Seasonal Drinks</h3><div class="item"><div class="what"><b>Apple Crisp Latte with Caramel Drizzle</b><small>Warm spiced apple latte with brown sugar, cinnamon, and a buttery oat crumble.</small></div></div><div class="item"><div class="what"><b>Toasted Marshmallow Latte</b><small>Creamy latte with vanilla and toasted marshmallow syrup, topped with gooey toasted marshmallow fluff.</small></div></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="Copper Lane Coffee dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Copper Lane Coffee dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from Copper Lane Coffee on this website and pick it up at 1000 Civic Ct.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Copper Lane Coffee gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
@@ -245,7 +273,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <ul class="hours-table"><li><span>Monday</span><span>Closed</span></li><li><span>Tuesday – Friday</span><span>6:00 AM – 2:00 PM</span></li><li><span>Saturday – Sunday</span><span>7:00 AM – 2:00 PM</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>1000 Civic Ct</p>
       <p style="margin-top:12px"><a href="tel:9513186438">(951) 318-6438</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Copper%20Lane%20Coffee%201000%20Civic%20Ct%20Pleasant%20View">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Copper%20Lane%20Coffee%201000%20Civic%20Ct%20Pleasant%20View">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of Copper Lane Coffee" src="https://maps.google.com/maps?q=Copper+Lane+Coffee+1000+Civic+Ct+Pleasant+View&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:9513186438">Call</a>
 </nav>
 <script>
