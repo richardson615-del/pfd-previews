@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -178,8 +190,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   .btn-call{border:1.5px solid var(--ink);color:var(--ink)}
 }
 </style>
-<style>:root{--amber:#295AAE;--amber-dk:#1F4584;--clay:#1F4584;--on-accent:#FFFFFF;--soft:#C8D6EF}</style>
-<meta name="prs-build" content="1396d89557d249af820d796c2ab6b86d">
+<style>:root{--amber:#AE5A29;--amber-dk:#84451F;--clay:#84451F;--on-accent:#FFFFFF;--soft:#EFD6C8}</style>
+<meta name="prs-build" content="f02528c19de8455e8818d57d0118096d">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">El Alteño</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at El Alteño"></div>
@@ -198,11 +210,11 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>El Alteño</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">Mexican in Springfield — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>4.1★</b><span>492 Google<br>reviews</span></div>
+  <div class="seal"><b>4.1★</b><span>491 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>3418 Tom Austin Hwy</b>Springfield</div>
@@ -213,29 +225,45 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Springfield. Ordered in two taps.</h2>
-  <p>El Alteño already has the food people come back for — 492 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>El Alteño already has the food people come back for — 491 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Springfield</h2><div class="review-grid"><blockquote>"The food here is very good. I love the vegetarian options! I love the vegetarian Taco salad! It had everything!"<footer>— Thomas, Google review</footer></blockquote></div></div></section>
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Vegetarian taco salad</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Cheese dip</b><span>named in 1 recent Google review</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="mexican"><div class="scratch-prize"><small>You won</small><b>Free vegetarian taco salad</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="mexican"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="El Alteño dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>Appetizers</h3><div class="item"><div class="what"><b>Choriqueso</b><small>Melted cheese dip with chorizo (Mexican sausage).</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Choriqueso" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Cheese Dip</b></div><span class="price">$4.99</span><button class="add" type="button" data-name="Cheese Dip" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Guacamole Dip</b></div><span class="price">$4.99</span><button class="add" type="button" data-name="Guacamole Dip" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Guacamole Casero</b><small>Chunks of avocado mixed with tomato, onions, cilantro, jalapeÃ±os, lime, and salt.</small></div><span class="price">$8.99</span><button class="add" type="button" data-name="Guacamole Casero" data-cents="899">Add</button></div><div class="item"><div class="what"><b>Bean Dip</b></div><span class="price">$4.99</span><button class="add" type="button" data-name="Bean Dip" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Spinach Dip</b></div><span class="price">$4.99</span><button class="add" type="button" data-name="Spinach Dip" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Southwest Chicken Egg Rolls</b><small>Chicken, cheese and vegetables in a crispy four tortilla. Served with ranch dressing.</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Southwest Chicken Egg Rolls" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Shrimp Ceviche</b><small>Shrimp cooked in lime juice mixed with tomato, onion, cilantro, jalapeÃ±o, lime, and salt.</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Shrimp Ceviche" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Boneless Chicken Wings</b><small>Tossed in your favorite sauce.</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Boneless Chicken Wings" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Traditional Chicken Wings</b><small>Tossed in your favorite sauce.</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Traditional Chicken Wings" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Buffalo Shrimp</b><small>Tossed in your favorite sauce.</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Buffalo Shrimp" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Calamari</b><small>Breaded and fried, served with marinara sauce and ranch dressing.</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="Calamari" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Cheese Fries</b><small>Crispy fries covered with our special cheese and bacon.</small></div><span class="price">$8.99</span><button class="add" type="button" data-name="Cheese Fries" data-cents="899">Add</button></div></div><div class="menu-sec"><h3>Nachos</h3><div class="item"><div class="what"><b>Nachos With Beef</b></div><span class="price">$9.99</span><button class="add" type="button" data-name="Nachos With Beef" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Nachos With Cheese</b></div><span class="price">$6.99</span><button class="add" type="button" data-name="Nachos With Cheese" data-cents="699">Add</button></div><div class="item"><div class="what"><b>Nachos With Beef &amp; Beans</b></div><span class="price">$9.99</span><button class="add" type="button" data-name="Nachos With Beef &amp; Beans" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Shrimp &amp; Chorizo Nachos</b><small>Cheese nachos topped with grilled shrimp and chorizo (Mexican sausage).</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Shrimp &amp; Chorizo Nachos" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Nachos With Chorizo &amp; Beans</b></div><span class="price">$10.99</span><button class="add" type="button" data-name="Nachos With Chorizo &amp; Beans" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Nachos With Grilled Chicken</b></div><span class="price">$11.99</span><button class="add" type="button" data-name="Nachos With Grilled Chicken" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>Fajita Nachos</b><small>Cheese nachos topped with steak, chicken, or mixed fajitas. Add shrimp +$1.</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Fajita Nachos" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Nachos Carnitas</b><small>Topped with pork carnitas and grilled onions.</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="Nachos Carnitas" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Nachos Supremos</b><small>Cheese nachos topped with ground beef, chicken, and beans, covered with lettuce, tomatoes and sour cream.</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="Nachos Supremos" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>Nachos Pastor</b><small>Cheese nachos topped with pork cooked in our special marinade with pineapple and onions.</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="Nachos Pastor" data-cents="1199">Add</button></div></div><div class="menu-sec"><h3>Salads &amp; Soups</h3><div class="item"><div class="what"><b>Grilled Chicken or Steak Salad</b><small>Lettuce, sliced tomatoes, onions, bell peppers, and shredded cheese.</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="Grilled Chicken or Steak Salad" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Spinach Salad</b><small>Shredded spinach, grilled chicken, tomatoes, and shredded cheese.</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="Spinach Salad" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>House Salad</b><small>Lettuce, sliced tomatoes, onions, bell peppers, carrots, broccoli, and shredded cheese.</small></div><span class="price">$6.99</span><button class="add" type="button" data-name="House Salad" data-cents="699">Add</button></div><div class="item"><div class="what"><b>Grilled Shrimp Salad</b><small>Grilled shrimp with lettuce, sliced tomatoes, onions, avocado, bell peppers, and shredded cheese.</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Grilled Shrimp Salad" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Taco Salad</b><small>A crisp fried flour tortilla with melted cheese sauce topped with seasoned ground beef or chicken, lettuce, tomato, sour</small></div><span class="price">$11.49</span><button class="add" type="button" data-name="Taco Salad" data-cents="1149">Add</button></div><div class="item"><div class="what"><b>Shrimp Soup</b><small>Prepared with fresh shrimp, broccoli, cauliflower, zucchini, carrots, onions, tomatoes, and Chuyâs SazÃ³n.</small></div><span class="price">$13.99</span><button class="add" type="button" data-name="Shrimp Soup" data-cents="1399">Add</button></div><div class="item"><div class="what"><b>Seafood Soup</b><small>Prepared with shrimp, fish, crab, mixed vegetables, and chipotle. Served with rice.</small></div><span class="price">$13.99</span><button class="add" type="button" data-name="Seafood Soup" data-cents="1399">Add</button></div><div class="item"><div class="what"><b>Chicken &amp; Vegetable Soup</b></div><span class="price">$10.99</span><button class="add" type="button" data-name="Chicken &amp; Vegetable Soup" data-cents="1099">Add</button></div></div><div class="menu-sec"><h3>AlteÃ±o&#x27;s Specialties</h3><div class="item"><div class="what"><b>Chimichangas Supremas</b><small>Four mini chimichangas (chicken, steak, pork, and shrimp), topped with cheese sauce, lettuce, sour cream, guacamole, and</small></div><span class="price">$14.99</span><button class="add" type="button" data-name="Chimichangas Supremas" data-cents="1499">Add</button></div><div class="item"><div class="what"><b>Enchiladas Fajitas</b><small>Three cheese enchiladas topped with your choice of grilled chicken or steak, grilled onions, tomatoes, bell peppers, and</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Enchiladas Fajitas" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Enchiladas Rancheras</b><small>Three cheese enchiladas topped with grilled tomatoes, onions, and bell peppers. Topped with sauce and served with guacam</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Enchiladas Rancheras" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Enchiladas Supremas</b><small>Four rolled tortillas (one each of beef, chicken, cheese, and beans). Topped with enchilada sauce, cheese, lettuce, sour</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Enchiladas Supremas" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Avocado Enchiladas</b><small>Three cheese enchiladas with avocado, served with green tomatillo sauce, rice, lettuce, tomatoes, and guacamole.</small></div><span class="price">$13.49</span><button class="add" type="button" data-name="Avocado Enchiladas" data-cents="1349">Add</button></div><div class="item"><div class="what"><b>Flautas Deluxe</b><small>Three rolled crispy flour tortillas filled with grilled chicken. Served with green tomatillo sauce, rice, lettuce, tomat</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Flautas Deluxe" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Classic Chiles Rellenos</b><small>Three roasted Anaheim peppers stuffed with jack cheese, battered and lightly fried, topped with red sauce and served wit</small></div><span class="price">$13.99</span><button class="add" type="button" data-name="Classic Chiles Rellenos" data-cents="1399">Add</button></div><div class="item"><div class="what"><b>Primo Combo</b><small>Chicken chimichanga, crispy beef taco, chicken tamale, beef burrito, chile relleno and cheese enchilada. Served with wit</small></div><span class="price">$14.99</span><button class="add" type="button" data-name="Primo Combo" data-cents="1499">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="El Alteño dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from El Alteño on this website and pick it up at 3418 Tom Austin Hwy.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and El Alteño gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
@@ -245,7 +273,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <ul class="hours-table"><li><span>Monday</span><span>11:00 AM – 9:00 PM</span></li><li><span>Tuesday</span><span>Closed</span></li><li><span>Wednesday – Sunday</span><span>11:00 AM – 9:00 PM</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>3418 Tom Austin Hwy</p>
       <p style="margin-top:12px"><a href="tel:6153825023">(615) 382-5023</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/El%20Alte%C3%B1o%203418%20Tom%20Austin%20Hwy%20Springfield">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/El%20Alte%C3%B1o%203418%20Tom%20Austin%20Hwy%20Springfield">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of El Alteño" src="https://maps.google.com/maps?q=El+Alte%C3%B1o+3418+Tom+Austin+Hwy+Springfield&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:6153825023">Call</a>
 </nav>
 <script>

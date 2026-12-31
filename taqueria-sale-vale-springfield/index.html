@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -178,8 +190,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   .btn-call{border:1.5px solid var(--ink);color:var(--ink)}
 }
 </style>
-<style>:root{--amber:#295AAE;--amber-dk:#1F4584;--clay:#1F4584;--on-accent:#FFFFFF;--soft:#C8D6EF}</style>
-<meta name="prs-build" content="fda7ec69878b4735a68b99d865b1d24b">
+<style>:root{--amber:#956A23;--amber-dk:#6B4D19;--clay:#6B4D19;--on-accent:#FFFFFF;--soft:#EFE0C8}</style>
+<meta name="prs-build" content="53f4c5b7cd4f43ff8127b8c161d438c7">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">Taqueria Sale Vale!</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at Taqueria Sale Vale!"></div>
@@ -198,11 +210,11 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>Taqueria Sale Vale!</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">Mexican in Springfield — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>5★</b><span>10 Google<br>reviews</span></div>
+  <div class="seal"><b>5.0★</b><span>10 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>101 E 18th Ave</b>Springfield</div>
@@ -216,26 +228,42 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   <p>Taqueria Sale Vale! already has the food people come back for — 10 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Springfield</h2><div class="review-grid"><blockquote>"Went for the first time today. The tacos were incredible. Easily the best tacos we've had in the county. Keep it up, Sale Vale!"<footer>— Jeff, Google review</footer></blockquote><blockquote>"Excellent tacos all meat choice primo. A lit if choices on a big menu. Highly recommend giving them a try. We will return."<footer>— l3ig, Google review</footer></blockquote></div></div></section>
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Birria tacos</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Street tacos</b><span>named in 2 recent Google reviews</span></div><div class="rave"><b>Chicken enchilada dinner</b><span>named in 1 recent Google review</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="mexican"><div class="scratch-prize"><small>You won</small><b>Free birria tacos</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="mexican"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="Taqueria Sale Vale! dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Taqueria Sale Vale! dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>Chicken</h3><div class="item"><div class="what"><b>Pollo Fundido</b><small>Grilled chicken breast, served with grilled onions, bell peppers, and tomatoes served over a bed of rice, covered in che</small></div><span class="price">$14.75</span><button class="add" type="button" data-name="Pollo Fundido" data-cents="1475">Add</button></div><div class="item"><div class="what"><b>Pollo Chipotle</b><small>A mouthwatering grilled chicken breast topped with sautéed onions and chipotle, served with rice and steamed vegetables.</small></div><span class="price">$14.75</span><button class="add" type="button" data-name="Pollo Chipotle" data-cents="1475">Add</button></div><div class="item"><div class="what"><b>Pollo Chilanga</b><small>Deliciously grilled chicken marinated in lemon and spices served with rice, lettuce.</small></div><span class="price">$13.75</span><button class="add" type="button" data-name="Pollo Chilanga" data-cents="1375">Add</button></div><div class="item"><div class="what"><b>Pollo Tropical</b><small>Seasoned grilled chicken breast topped with sautéed shrimp and pineapple, served with rice, lettuce, sour cream and toma</small></div><span class="price">$13.75</span><button class="add" type="button" data-name="Pollo Tropical" data-cents="1375">Add</button></div><div class="item"><div class="what"><b>Pollo al Bosque</b><small>Seasoned grilled chicken breast topped with sautéed onions, mushrooms and cheese, smothered in delicious cheese dip.</small></div><span class="price">$13.75</span><button class="add" type="button" data-name="Pollo al Bosque" data-cents="1375">Add</button></div><div class="item"><div class="what"><b>El Rey de la Parrilla</b><small>Vegetable blend, rice, grilled chicken topped with white melted cheese. (con camarón)</small></div><span class="price">$15.75</span><button class="add" type="button" data-name="El Rey de la Parrilla" data-cents="1575">Add</button></div><div class="item"><div class="what"><b>Milanesa Tradicional</b><small>Delicious breaded (chicken or steak) breast, served with rice and beans, avocado, cream, lettuce and pico de gallo. Chic</small></div><span class="price">$15.50</span><button class="add" type="button" data-name="Milanesa Tradicional" data-cents="1550">Add</button></div><div class="item"><div class="what"><b>Pollo Asado</b><small>Entero $20.00, Medio $15.50, Platillo $14.00</small></div><span class="price">$14.00</span><button class="add" type="button" data-name="Pollo Asado" data-cents="1400">Add</button></div><div class="item"><div class="what"><b>Platillo</b><small>Roasted chicken served with rice and refried beans, roasted onions and roasted chili peppers.</small></div></div><div class="item"><div class="what"><b>Pollo Poblano</b><small>Seasoned grilled chicken breast topped with sautéed poblano pepper, mushroom and Chihuahua cheese, served with rice, let</small></div><span class="price">$13.75</span><button class="add" type="button" data-name="Pollo Poblano" data-cents="1375">Add</button></div><div class="item"><div class="what"><b>Pollo Encremado</b><small>Chicken and mushrooms in a sour cream spinach sauce, served with rice and</small></div><span class="price">$13.75</span><button class="add" type="button" data-name="Pollo Encremado" data-cents="1375">Add</button></div><div class="item"><div class="what"><b>Pollo con Queso</b><small>Grilled chicken strips on a bed of rice, covered in cheese dip.</small></div><span class="price">$13.90</span><button class="add" type="button" data-name="Pollo con Queso" data-cents="1390">Add</button></div><div class="item"><div class="what"><b>Pechuga Rellena</b><small>Delicious chicken breast stuffed with shrimp, bacon and nacho cheese, topped with cheese dip, served with rice. Garnishe</small></div><span class="price">$14.50</span><button class="add" type="button" data-name="Pechuga Rellena" data-cents="1450">Add</button></div><div class="item"><div class="what"><b>Chicken Bowl</b><small>White rice, black beans, corn, bell peppers, onions, pico de gallo and topped with cheese dip.</small></div><span class="price">$13.75</span><button class="add" type="button" data-name="Chicken Bowl" data-cents="1375">Add</button></div><div class="item"><div class="what"><b>Chicken en Cheesy Rice</b></div><span class="price">$10.00</span><button class="add" type="button" data-name="Chicken en Cheesy Rice" data-cents="1000">Add</button></div></div><div class="menu-sec"><h3>Steak</h3><div class="item"><div class="what"><b>Pablo&#x27;s Special</b><small>Tender sliced steak, 2 eggs, plantains, avocado slices, rice and beans</small></div><span class="price">$16.00</span><button class="add" type="button" data-name="Pablo&#x27;s Special" data-cents="1600">Add</button></div><div class="item"><div class="what"><b>Bistec a la Mexicana</b><small>Diced steak grilled w/ fresh green jalapeños and diced tomatoes. Served w/ rice and beans, tortillas.</small></div><span class="price">$16.00</span><button class="add" type="button" data-name="Bistec a la Mexicana" data-cents="1600">Add</button></div><div class="item"><div class="what"><b>Chile Colorado</b><small>Chunked steak in salsa ranchera</small></div><span class="price">$16.00</span><button class="add" type="button" data-name="Chile Colorado" data-cents="1600">Add</button></div><div class="item"><div class="what"><b>Carne Asada</b><small>With shrimp $18.00. Steak &amp; shrimp served with rice, beans</small></div><span class="price">$16.50</span><button class="add" type="button" data-name="Carne Asada" data-cents="1650">Add</button></div><div class="item"><div class="what"><b>Chilanga Especial</b><small>Two eggs and marinated grilled steak</small></div><span class="price">$13.50</span><button class="add" type="button" data-name="Chilanga Especial" data-cents="1350">Add</button></div><div class="item"><div class="what"><b>Chilanga Especial</b><small>Two ranch style eggs served over a</small></div><span class="price">$13.50</span><button class="add" type="button" data-name="Chilanga Especial" data-cents="1350">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="Taqueria Sale Vale! dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Taqueria Sale Vale! dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from Taqueria Sale Vale! on this website and pick it up at 101 E 18th Ave.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Taqueria Sale Vale! gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
@@ -245,7 +273,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <ul class="hours-table"><li><span>Every day</span><span>10:30 AM – 10:30 PM</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>101 E 18th Ave</p>
       <p style="margin-top:12px"><a href="tel:6292717500">(629) 271-7500</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Taqueria%20Sale%20Vale%21%20101%20E%2018th%20Ave%20Springfield">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Taqueria%20Sale%20Vale%21%20101%20E%2018th%20Ave%20Springfield">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of Taqueria Sale Vale!" src="https://maps.google.com/maps?q=Taqueria+Sale+Vale%21+101+E+18th+Ave+Springfield&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:6292717500">Call</a>
 </nav>
 <script>
