@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -179,7 +191,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 }
 </style>
 <style>:root{--amber:#AE5A29;--amber-dk:#84451F;--clay:#84451F;--on-accent:#FFFFFF;--soft:#EFD6C8}</style>
-<meta name="prs-build" content="12efd354981b4cf082227aa57a1a9ddb">
+<meta name="prs-build" content="d573613835a940b9a7862a97b69465fc">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">Ethio Coffee House</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at Ethio Coffee House"></div>
@@ -198,11 +210,11 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>Ethio Coffee House</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">Cafe in Nashville — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>4.9★</b><span>422 Google<br>reviews</span></div>
+  <div class="seal"><b>4.9★</b><span>425 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>2131 Murfreesboro Pike</b>Nashville</div>
@@ -213,29 +225,45 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Nashville. Ordered in two taps.</h2>
-  <p>Ethio Coffee House already has the food people come back for — 422 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>Ethio Coffee House already has the food people come back for — 425 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Nashville</h2><div class="review-grid"><blockquote>"Delicious food and coffee, even better hospitality. We had the avocado and egg breakfast sandwich not realizing one order came with two - generous portions!"<footer>— Gabriela, Google review</footer></blockquote><blockquote>"Stopped by this coffee shop and had such a great experience! The chai tea latte was perfectly spiced—warm, rich, and not overly sweet. And the samosa?"<footer>— Aditya, Google review</footer></blockquote></div></div></section>
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Chai tea latte</b><span>named in 2 recent Google reviews</span></div><div class="rave"><b>Samosa</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Shero</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Sambusa</b><span>named in 2 recent Google reviews</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="coffee"><div class="scratch-prize"><small>You won</small><b>Free chai tea latte</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="coffee"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="Ethio Coffee House dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Ethio Coffee House dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Ethio Coffee House dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>Food</h3><div class="item"><div class="what"><b>Normal Full</b></div><span class="price">$8.99</span><button class="add" type="button" data-name="Normal Full" data-cents="899">Add</button></div><div class="item"><div class="what"><b>Special Full</b></div><span class="price">$9.99</span><button class="add" type="button" data-name="Special Full" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Special Salsa</b></div><span class="price">$9.99</span><button class="add" type="button" data-name="Special Salsa" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Egg with Meat Sandwich</b></div><span class="price">$10.99</span><button class="add" type="button" data-name="Egg with Meat Sandwich" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Chechebsa</b></div><span class="price">$9.99</span><button class="add" type="button" data-name="Chechebsa" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Quanta Firfir</b></div><span class="price">$17.99</span><button class="add" type="button" data-name="Quanta Firfir" data-cents="1799">Add</button></div><div class="item"><div class="what"><b>Shero Tegabino</b></div><span class="price">$13.99</span><button class="add" type="button" data-name="Shero Tegabino" data-cents="1399">Add</button></div><div class="item"><div class="what"><b>Scramble Egg</b><small>Fluffy eggs, a classic breakfast staple.</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Scramble Egg" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Egg with Avocado Sandwich</b><small>Fresh avocado paired with a perfectly cooked egg.</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Egg with Avocado Sandwich" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Egg Sandwich</b><small>Freshly made with eggs.</small></div><span class="price">$8.99</span><button class="add" type="button" data-name="Egg Sandwich" data-cents="899">Add</button></div><div class="item"><div class="what"><b>Beef with Egg Sandwich</b><small>Tender beef paired with a fried egg on a sandwich.</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Beef with Egg Sandwich" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Normal Firfir</b><small>Traditional Ethiopian flatbread mixed with spices and herbs</small></div><span class="price">$13.99</span><button class="add" type="button" data-name="Normal Firfir" data-cents="1399">Add</button></div><div class="item"><div class="what"><b>Yebeg Tibs</b></div><span class="price">$17.99</span><button class="add" type="button" data-name="Yebeg Tibs" data-cents="1799">Add</button></div><div class="item"><div class="what"><b>Egg and avocado with Enjera</b><small>Egg and avocado served with traditional Ethiopian flatbread, Enjera.</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Egg and avocado with Enjera" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Egg and meat with Enjera</b><small>Traditional Ethiopian dish featuring eggs and meat served with Enjera bread.</small></div><span class="price">$13.99</span><button class="add" type="button" data-name="Egg and meat with Enjera" data-cents="1399">Add</button></div><div class="item"><div class="what"><b>Egg Firfer with Injera</b></div><span class="price">$15.99</span><button class="add" type="button" data-name="Egg Firfer with Injera" data-cents="1599">Add</button></div><div class="item"><div class="what"><b>Special Salsa with Injera</b></div><span class="price">$12.99</span><button class="add" type="button" data-name="Special Salsa with Injera" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Special Full Injera</b></div><span class="price">$12.99</span><button class="add" type="button" data-name="Special Full Injera" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Teff Chechebsa</b></div><span class="price">$10.99</span><button class="add" type="button" data-name="Teff Chechebsa" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Add Injera</b></div><span class="price">$2.29</span><button class="add" type="button" data-name="Add Injera" data-cents="229">Add</button></div><div class="item"><div class="what"><b>Add Bread</b></div><span class="price">$1.09</span><button class="add" type="button" data-name="Add Bread" data-cents="109">Add</button></div></div><div class="menu-sec"><h3>Cold And Iced Drink</h3><div class="item"><div class="what"><b>Fresh Fruit Juice</b><small>Medium (16 oz) 5.49, Large (20oz) 5.99</small></div><span class="price">$5.49</span><button class="add" type="button" data-name="Fresh Fruit Juice" data-cents="549">Add</button></div><div class="item"><div class="what"><b>Avocado Juice</b><small>Medium (16 oz) 5.99, Large (20oz) 6.49</small></div><span class="price">$5.99</span><button class="add" type="button" data-name="Avocado Juice" data-cents="599">Add</button></div><div class="item"><div class="what"><b>Papaya Juice</b><small>Medium (16 oz) 5.99, Large (20oz) 6.49</small></div><span class="price">$5.99</span><button class="add" type="button" data-name="Papaya Juice" data-cents="599">Add</button></div><div class="item"><div class="what"><b>Mango Juice</b><small>Medium (16 oz) 5.99, Large (20oz) 6.49</small></div><span class="price">$5.99</span><button class="add" type="button" data-name="Mango Juice" data-cents="599">Add</button></div><div class="item"><div class="what"><b>Ethio Beso Smoothie</b><small>Medium (16 oz) 4.89, Large (20oz) 6.49</small></div><span class="price">$4.89</span><button class="add" type="button" data-name="Ethio Beso Smoothie" data-cents="489">Add</button></div><div class="item"><div class="what"><b>Ethio Beso</b><small>Medium (16 oz) 3.69, Large (20oz) 4.49</small></div><span class="price">$3.69</span><button class="add" type="button" data-name="Ethio Beso" data-cents="369">Add</button></div><div class="item"><div class="what"><b>Fruit Smoothies</b><small>Medium (16 oz) 5.49, Large (20oz) 6.49</small></div><span class="price">$5.49</span><button class="add" type="button" data-name="Fruit Smoothies" data-cents="549">Add</button></div><div class="item"><div class="what"><b>Frappuccino</b><small>Medium (16 oz) 4.49, Large (20oz) 6.49</small></div><span class="price">$4.49</span><button class="add" type="button" data-name="Frappuccino" data-cents="449">Add</button></div><div class="item"><div class="what"><b>Ethio Yogurt</b><small>Medium (16 oz) 3.49, Large (20oz) 3.99</small></div><span class="price">$3.49</span><button class="add" type="button" data-name="Ethio Yogurt" data-cents="349">Add</button></div><div class="item"><div class="what"><b>Ice Tea / Ice Coffee</b><small>Medium (16 oz) 3.49, Large (20oz) 3.89</small></div><span class="price">$3.49</span><button class="add" type="button" data-name="Ice Tea / Ice Coffee" data-cents="349">Add</button></div><div class="item"><div class="what"><b>Flax with fruit (Telba juice)</b><small>Medium (16 oz) 6.59, Large (20oz) 6.99</small></div><span class="price">$6.59</span><button class="add" type="button" data-name="Flax with fruit (Telba juice)" data-cents="659">Add</button></div><div class="item"><div class="what"><b>Chia Seed with fruit</b><small>Medium (16 oz) 6.59, Large (20oz) 6.99</small></div><span class="price">$6.59</span><button class="add" type="button" data-name="Chia Seed with fruit" data-cents="659">Add</button></div><div class="item"><div class="what"><b>Watermelon Juice</b><small>Medium (16 oz) 6.59, Large (20oz) 6.99</small></div><span class="price">$6.59</span><button class="add" type="button" data-name="Watermelon Juice" data-cents="659">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="Ethio Coffee House dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Ethio Coffee House dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Ethio Coffee House dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from Ethio Coffee House on this website and pick it up at 2131 Murfreesboro Pike.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Ethio Coffee House gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
@@ -245,7 +273,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <ul class="hours-table"><li><span>Monday – Saturday</span><span>7:00 AM – 5:00 PM</span></li><li><span>Sunday</span><span>Closed</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>2131 Murfreesboro Pike</p>
       <p style="margin-top:12px"><a href="tel:6155302020">(615) 530-2020</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Ethio%20Coffee%20House%202131%20Murfreesboro%20Pike%20Nashville">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Ethio%20Coffee%20House%202131%20Murfreesboro%20Pike%20Nashville">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of Ethio Coffee House" src="https://maps.google.com/maps?q=Ethio+Coffee+House+2131+Murfreesboro+Pike+Nashville&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:6155302020">Call</a>
 </nav>
 <script>
