@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -178,8 +190,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   .btn-call{border:1.5px solid var(--ink);color:var(--ink)}
 }
 </style>
-<style>:root{--amber:#297CAE;--amber-dk:#1F5E84;--clay:#1F5E84;--on-accent:#FFFFFF;--soft:#C8E0EF}</style>
-<meta name="prs-build" content="62880086610748c5bb14561938a866b9">
+<style>:root{--amber:#956A23;--amber-dk:#6B4D19;--clay:#6B4D19;--on-accent:#FFFFFF;--soft:#EFE0C8}</style>
+<meta name="prs-build" content="4a1c5ab29c6d44528f9d3177d0d93a9b">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,7 +200,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">Craig Bros Bar-B-Q Cafe</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
   <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
@@ -216,7 +228,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   <p>Craig Bros Bar-B-Q Cafe already has the food people come back for — 556 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in De Valls Bluff</h2><div class="review-grid"><blockquote>"Craig's Bros Bar- B -Q Cafe  (Cash Only Business) No credit or debit cards accepted  Great southern BBQ place that offers some of the best you have ever put into your mouth ."<footer>— Hot, Google review</footer></blockquote><blockquote>"I had an El Diablo sandwich and a Dr pepper. I was kind of in a hurry because this maniac red head from Texas was following me and I had to get back k to work."<footer>— James, Google review</footer></blockquote></div></div></section>
+
 
 
 
@@ -236,6 +248,22 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   <p>Order from Craig Bros Bar-B-Q Cafe on this website and pick it up at 15 W Walnut St.</p>
   <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Craig Bros Bar-B-Q Cafe gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>

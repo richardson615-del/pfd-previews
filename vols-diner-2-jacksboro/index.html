@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -179,7 +191,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 }
 </style>
 <style>:root{--amber:#956A23;--amber-dk:#6B4D19;--clay:#6B4D19;--on-accent:#FFFFFF;--soft:#EFE0C8}</style>
-<meta name="prs-build" content="ef18fc4a744d4391bead1760ce51778a">
+<meta name="prs-build" content="64f5f1c4837b4f01b360062e684743af">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">Vols diner 2</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at Vols diner 2"></div>
@@ -198,54 +210,70 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>Vols diner 2</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">American in Jacksboro — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>4.6★</b><span>39 Google<br>reviews</span></div>
+  <div class="seal"><b>4.6★</b><span>42 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>3175 Appalachian Hwy Ste 4</b>Jacksboro</div>
-  <div><b>Monday – Friday: 8:00 AM – 2:00 PM</b>Hours below</div>
+  <div><b>Monday: Closed</b>Hours below</div>
   <div><b>Order ahead for pickup</b>Straight from this website</div>
 </div></div>
 
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Jacksboro. Ordered in two taps.</h2>
-  <p>Vols diner 2 already has the food people come back for — 39 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>Vols diner 2 already has the food people come back for — 42 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Jacksboro</h2><div class="review-grid"><blockquote>"This is a true hometown brunch diner. If you want a real breakfast made with love, this is the place to get it!"<footer>— Kailyn, Google review</footer></blockquote><blockquote>"If I could leave more than five stars, I would. The service was phenomenal! And the biscuits were huge and pillowy soft."<footer>— Pamela, Google review</footer></blockquote></div></div></section>
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Grilled biscuits and gravy</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Breakfast quesadilla</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Grilled biscuits</b><span>named in 2 recent Google reviews</span></div><div class="rave"><b>Cheese omelet</b><span>named in 1 recent Google review</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="burger"><div class="scratch-prize"><small>You won</small><b>Free grilled biscuits and gravy</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="burger"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="Vols diner 2 dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Vols diner 2 dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Vols diner 2 dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>Lunch Sandwiches</h3><div class="item"><div class="what"><b>Grilled cheese sandwich</b></div><span class="price">$4.50</span><button class="add" type="button" data-name="Grilled cheese sandwich" data-cents="450">Add</button></div><div class="item"><div class="what"><b>Grilled ham and cheese</b></div><span class="price">$6.95</span><button class="add" type="button" data-name="Grilled ham and cheese" data-cents="695">Add</button></div><div class="item"><div class="what"><b>BLT sandwich</b></div><span class="price">$6.50</span><button class="add" type="button" data-name="BLT sandwich" data-cents="650">Add</button></div><div class="item"><div class="what"><b>Ham and egg sandwich*</b></div><span class="price">$6.95</span><button class="add" type="button" data-name="Ham and egg sandwich*" data-cents="695">Add</button></div><div class="item"><div class="what"><b>Country ham sandwich</b></div><span class="price">$7.95</span><button class="add" type="button" data-name="Country ham sandwich" data-cents="795">Add</button></div><div class="item"><div class="what"><b>Tenderloin sandwich*</b></div><span class="price">$7.95</span><button class="add" type="button" data-name="Tenderloin sandwich*" data-cents="795">Add</button></div><div class="item"><div class="what"><b>Country fried steak sandwich*</b></div><span class="price">$7.95</span><button class="add" type="button" data-name="Country fried steak sandwich*" data-cents="795">Add</button></div><div class="item"><div class="what"><b>Club sandwich</b></div><span class="price">$7.95</span><button class="add" type="button" data-name="Club sandwich" data-cents="795">Add</button></div><div class="item"><div class="what"><b>Philly cheese steak*</b></div><span class="price">$7.95</span><button class="add" type="button" data-name="Philly cheese steak*" data-cents="795">Add</button></div><div class="item"><div class="what"><b>Hot dog</b></div><span class="price">$2.75</span><button class="add" type="button" data-name="Hot dog" data-cents="275">Add</button></div><div class="item"><div class="what"><b>Hot dog with chili</b></div><span class="price">$3.50</span><button class="add" type="button" data-name="Hot dog with chili" data-cents="350">Add</button></div><div class="item"><div class="what"><b>Hot dog with slaw</b></div><span class="price">$3.75</span><button class="add" type="button" data-name="Hot dog with slaw" data-cents="375">Add</button></div><div class="item"><div class="what"><b>Hamburger*</b></div><span class="price">$6.95</span><button class="add" type="button" data-name="Hamburger*" data-cents="695">Add</button></div><div class="item"><div class="what"><b>Cheeseburger*</b></div><span class="price">$7.95</span><button class="add" type="button" data-name="Cheeseburger*" data-cents="795">Add</button></div><div class="item"><div class="what"><b>Double cheeseburger*</b></div><span class="price">$9.95</span><button class="add" type="button" data-name="Double cheeseburger*" data-cents="995">Add</button></div><div class="item"><div class="what"><b>Chili burger with cheddar*</b></div><span class="price">$8.95</span><button class="add" type="button" data-name="Chili burger with cheddar*" data-cents="895">Add</button></div><div class="item"><div class="what"><b>Jalapeno burger*</b></div><span class="price">$8.50</span><button class="add" type="button" data-name="Jalapeno burger*" data-cents="850">Add</button></div></div><div class="menu-sec"><h3>Salads</h3><div class="item"><div class="what"><b>House Salad</b></div><span class="price">$3.75</span><button class="add" type="button" data-name="House Salad" data-cents="375">Add</button></div><div class="item"><div class="what"><b>Chef Salad</b></div><span class="price">$7.95</span><button class="add" type="button" data-name="Chef Salad" data-cents="795">Add</button></div></div><div class="menu-sec"><h3>Drinks</h3><div class="item"><div class="what"><b>Coffee or Hot Tea</b></div><span class="price">$1.75</span><button class="add" type="button" data-name="Coffee or Hot Tea" data-cents="175">Add</button></div><div class="item"><div class="what"><b>Iced Tea or Soda</b></div><span class="price">$2.75</span><button class="add" type="button" data-name="Iced Tea or Soda" data-cents="275">Add</button></div><div class="item"><div class="what"><b>Milk or Orange Juice</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Milk or Orange Juice" data-cents="295">Add</button></div></div><div class="menu-sec"><h3>Kids Menu</h3><div class="item"><div class="what"><b>Cheese omelet*</b><small>Served with toast</small></div><span class="price">$3.99</span><button class="add" type="button" data-name="Cheese omelet*" data-cents="399">Add</button></div><div class="item"><div class="what"><b>One egg, one meat*</b><small>Served with toast</small></div><span class="price">$3.99</span><button class="add" type="button" data-name="One egg, one meat*" data-cents="399">Add</button></div><div class="item"><div class="what"><b>Mickey Mouse pancake</b><small>With one piece of meat*</small></div><span class="price">$3.99</span><button class="add" type="button" data-name="Mickey Mouse pancake" data-cents="399">Add</button></div><div class="item"><div class="what"><b>Egg sandwich*</b><small>Served with potatoes</small></div><span class="price">$3.99</span><button class="add" type="button" data-name="Egg sandwich*" data-cents="399">Add</button></div><div class="item"><div class="what"><b>Breakfast quesadilla*</b></div><span class="price">$3.99</span><button class="add" type="button" data-name="Breakfast quesadilla*" data-cents="399">Add</button></div></div><div class="menu-sec"><h3>Sides</h3><div class="item"><div class="what"><b>French fries</b></div><span class="price">$2.75</span><button class="add" type="button" data-name="French fries" data-cents="275">Add</button></div><div class="item"><div class="what"><b>Tots</b></div><span class="price">$2.75</span><button class="add" type="button" data-name="Tots" data-cents="275">Add</button></div><div class="item"><div class="what"><b>Coleslaw</b></div><span class="price">$2.75</span><button class="add" type="button" data-name="Coleslaw" data-cents="275">Add</button></div><div class="item"><div class="what"><b>Seasoned potatoes</b></div><span class="price">$3.75</span><button class="add" type="button" data-name="Seasoned potatoes" data-cents="375">Add</button></div><div class="item"><div class="what"><b>Bacon ranch fries or tots</b></div><span class="price">$4.75</span><button class="add" type="button" data-name="Bacon ranch fries or tots" data-cents="475">Add</button></div><div class="item"><div class="what"><b>Cheese fries or tots</b></div><span class="price">$3.75</span><button class="add" type="button" data-name="Cheese fries or tots" data-cents="375">Add</button></div><div class="item"><div class="what"><b>Chili cheese fries or tots</b></div><span class="price">$4.75</span><button class="add" type="button" data-name="Chili cheese fries or tots" data-cents="475">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="Vols diner 2 dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Vols diner 2 dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Vols diner 2 dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from Vols diner 2 on this website and pick it up at 3175 Appalachian Hwy Ste 4.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Vols diner 2 gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
   <h2>Hours &amp; location</h2>
   <div class="visit-card">
     <div class="card">
-      <ul class="hours-table"><li><span>Monday – Friday</span><span>8:00 AM – 2:00 PM</span></li><li><span>Saturday – Sunday</span><span>9:00 AM – 2:00 PM</span></li></ul>
+      <ul class="hours-table"><li><span>Monday</span><span>Closed</span></li><li><span>Tuesday</span><span>8:00 AM – 2:00 PM</span></li><li><span>Wednesday</span><span>8:00 AM – 8:00 PM</span></li><li><span>Thursday</span><span>8:00 AM – 1:00 PM</span></li><li><span>Friday</span><span>8:00 AM – 8:00 PM</span></li><li><span>Saturday – Sunday</span><span>9:00 AM – 8:00 PM</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>3175 Appalachian Hwy Ste 4</p>
       <p style="margin-top:12px"><a href="tel:4232019244">(423) 201-9244</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Vols%20diner%202%203175%20Appalachian%20Hwy%20Ste%204%20Jacksboro">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Vols%20diner%202%203175%20Appalachian%20Hwy%20Ste%204%20Jacksboro">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of Vols diner 2" src="https://maps.google.com/maps?q=Vols+diner+2+3175+Appalachian+Hwy+Ste+4+Jacksboro&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:4232019244">Call</a>
 </nav>
 <script>

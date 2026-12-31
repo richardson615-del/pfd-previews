@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -179,7 +191,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 }
 </style>
 <style>:root{--amber:#AE5A29;--amber-dk:#84451F;--clay:#84451F;--on-accent:#FFFFFF;--soft:#EFD6C8}</style>
-<meta name="prs-build" content="b64409e559b6427eb43543a576dfb36c">
+<meta name="prs-build" content="61f890162f41487c9f1d7e4351f2bf73">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">Amalfi Cucina + Mercato</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at Amalfi Cucina + Mercato"></div>
@@ -198,11 +210,11 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>Amalfi Cucina + Mercato</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">Italian (Neapolitan Pizza) in Atlanta — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>4.3★</b><span>3606 Google<br>reviews</span></div>
+  <div class="seal"><b>4.3★</b><span>3646 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>17 Andrew Young International Blvd NE 2nd Floor</b>Atlanta</div>
@@ -213,29 +225,45 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Atlanta. Ordered in two taps.</h2>
-  <p>Neapolitan-style pies, pastas, salads & Italian sweets served in a rustic-chic setting. Amalfi Cucina + Mercato already has the food people come back for — 3606 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>Amalfi Cucina + Mercato already has the food people come back for — 3646 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Atlanta</h2><div class="review-grid"><blockquote>"I am only in Atlanta for two days and I had to come twice. Food is so good. Honestly, the spaghetti and meatballs were the best."<footer>— Karoline, Google review</footer></blockquote><blockquote>"Top 3 things I loved: 1. Delicious Italian cuisine, especially the Neapolitan pizza and pasta dishes. 2."<footer>— Cserr, Google review</footer></blockquote></div></div></section>
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Spaghetti and meatballs</b><span>named in 1 recent Google review</span></div><div class="rave"><b>French 75 with empress gin</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Lasagna calzone</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Neapolitan pizza</b><span>named in 1 recent Google review</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="pizza"><div class="scratch-prize"><small>You won</small><b>Free spaghetti and meatballs</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="pizza"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="Amalfi Cucina + Mercato dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Amalfi Cucina + Mercato dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Amalfi Cucina + Mercato dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>Appetizers</h3><div class="item"><div class="what"><b>Ciabatta Tostata</b><small>Chopped roma tomatoes, garlic, basil and EVOO or fresh ricotta, lemon EVOO and sea salt</small></div><span class="price">$13.00</span><button class="add" type="button" data-name="Ciabatta Tostata" data-cents="1300">Add</button></div><div class="item"><div class="what"><b>Charcuterie Board</b><small>Chef&#x27;s selection of meats &amp; cheeses</small></div></div><div class="item"><div class="what"><b>Peppadews</b><small>Peppadews, herb cream cheese, balsamic</small></div><span class="price">$12.00</span><button class="add" type="button" data-name="Peppadews" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Sautè Di Cozze</b><small>Turner new zealand mussels, shallots, lemon, garlic, white wine broth, toasted ciabatta</small></div><span class="price">$21.00</span><button class="add" type="button" data-name="Sautè Di Cozze" data-cents="2100">Add</button></div><div class="item"><div class="what"><b>Blossom Fritti</b><small>Zucchini flower, mozzarella, parmesan, pesto</small></div><span class="price">$16.00</span><button class="add" type="button" data-name="Blossom Fritti" data-cents="1600">Add</button></div><div class="item"><div class="what"><b>Calamari Fritti</b><small>Fried deep sea wild caught turner new zealand calamari, tomato basil sauce finished with lemon aioli</small></div><span class="price">$21.00</span><button class="add" type="button" data-name="Calamari Fritti" data-cents="2100">Add</button></div><div class="item"><div class="what"><b>Eggplant Parmigiana Melanzane</b><small>Panko crusted eggplant layered with roma tomatoes, fior di latte mozzarella, fresh basil, marinara, basil infused olive </small></div><span class="price">$15.00</span><button class="add" type="button" data-name="Eggplant Parmigiana Melanzane" data-cents="1500">Add</button></div><div class="item"><div class="what"><b>Polpette</b><small>Veal, pork and beef meatballs, fior di latte mozzarella, marinara, fresh basil</small></div><span class="price">$15.00</span><button class="add" type="button" data-name="Polpette" data-cents="1500">Add</button></div><div class="item"><div class="what"><b>Mozzarella en Corosa</b><small>Homemade fried mozzarella with marinara sauce</small></div><span class="price">$18.00</span><button class="add" type="button" data-name="Mozzarella en Corosa" data-cents="1800">Add</button></div><div class="item"><div class="what"><b>Artichoke Francaise</b><small>Fried artichoke with a lemon cream sauce, parmesan, and fresh basil</small></div><span class="price">$14.00</span><button class="add" type="button" data-name="Artichoke Francaise" data-cents="1400">Add</button></div></div><div class="menu-sec"><h3>Insalata</h3><div class="item"><div class="what"><b>Insalata Della Casa</b><small>Caramelized walnuts, shaved red onion, heirloom cherry tomatoes, white balsamic vinaigrette</small></div><span class="price">$12.00</span><button class="add" type="button" data-name="Insalata Della Casa" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Minestrone di Pollo Zuppa</b><small>Shredded chicken, cannellini beans, kidney beans, carrots, celery, roma tomatoes, zucchini, Ditaloni noodles</small></div><span class="price">$9.00</span><button class="add" type="button" data-name="Minestrone di Pollo Zuppa" data-cents="900">Add</button></div><div class="item"><div class="what"><b>Parmigiano Reggiano Caesar</b><small>Romaine lettuce, garlic croutons, parmesan reggiano flakes, tossed in a traditional caesar dressing</small></div><span class="price">$13.00</span><button class="add" type="button" data-name="Parmigiano Reggiano Caesar" data-cents="1300">Add</button></div><div class="item"><div class="what"><b>Caprese di Fior de Latte</b><small>Fior de latte mozzarella, roma tomatoes, fresh basil, balsamic glaze, EVOO</small></div><span class="price">$14.00</span><button class="add" type="button" data-name="Caprese di Fior de Latte" data-cents="1400">Add</button></div></div><div class="menu-sec"><h3>Pizza Neopolitana</h3><div class="item"><div class="what"><b>Margherita Pizza D.O.P</b><small>Hand crushed San marzano tomato sauce, fresh fior di latte mozzarella, pecorino romano, fresh basil, EVOO</small></div><span class="price">$18.00</span><button class="add" type="button" data-name="Margherita Pizza D.O.P" data-cents="1800">Add</button></div><div class="item"><div class="what"><b>Quaranta Pepperoni</b><small>Hand crushed San marzano tomato sauce, fontina cheese, flor di latte, pepperoni, parmeSan cheese</small></div><span class="price">$18.00</span><button class="add" type="button" data-name="Quaranta Pepperoni" data-cents="1800">Add</button></div><div class="item"><div class="what"><b>Carne Pizza</b><small>Hand crushed San marzano tomato sauce, pepperoni, meatballs, spicy sausage, bacon jam, mozzarella, fresh basil, EVOO</small></div><span class="price">$22.00</span><button class="add" type="button" data-name="Carne Pizza" data-cents="2200">Add</button></div><div class="item"><div class="what"><b>Quattro Formaggio</b><small>Fior di latte mozzarella, fontina, pecorino romano, goat cheese, oregano, fresh basil, EVOO</small></div><span class="price">$18.00</span><button class="add" type="button" data-name="Quattro Formaggio" data-cents="1800">Add</button></div><div class="item"><div class="what"><b>Spicy Sicilian</b><small>Hand crushed San marzano tomato sauce, bacon, garlic, mozzarella, fontina, calabrian honey, chilies, fresh basil, EVOO</small></div><span class="price">$20.00</span><button class="add" type="button" data-name="Spicy Sicilian" data-cents="2000">Add</button></div><div class="item"><div class="what"><b>Verdura</b><small>Broccoli rabe, gourmet mushrooms, fresh cherry tomato, artichokes, peppadew peppers, fresh basil, garlic, fior di latte </small></div><span class="price">$18.00</span><button class="add" type="button" data-name="Verdura" data-cents="1800">Add</button></div></div><div class="menu-sec"><h3>Pastas</h3><div class="item"><div class="what"><b>Rigatoni di Napoli</b><small>Chicken, mushroom, caramelized onion, marsala cream sauce</small></div><span class="price">$26.00</span><button class="add" type="button" data-name="Rigatoni di Napoli" data-cents="2600">Add</button></div><div class="item"><div class="what"><b>Pasta Con Gamberi</b><small>Shrimp, cherry tomatoes, capers, spinach and basil tossed in a white wine garlic butter, served over fresh linguine with</small></div><span class="price">$28.00</span><button class="add" type="button" data-name="Pasta Con Gamberi" data-cents="2800">Add</button></div><div class="item"><div class="what"><b>Veal Bolognese</b><small>Ground beef and veal, marinara sauce, light cream, buccatini pasta</small></div><span class="price">$25.00</span><button class="add" type="button" data-name="Veal Bolognese" data-cents="2500">Add</button></div><div class="item"><div class="what"><b>Nonna&#x27;s Spaghetti and Meatballs</b><small>House made meatballs with a blend of veal, ground beef and pork, served with house made San marzano tomato sauce over sp</small></div><span class="price">$25.00</span><button class="add" type="button" data-name="Nonna&#x27;s Spaghetti and Meatballs" data-cents="2500">Add</button></div></div><div class="menu-sec"><h3>Lunch Features</h3><div class="item"><div class="what"><b>Meatball Sandwich</b><small>Veal, pork, beef meatballs with buffalo mozzarella and marinara, sesame roll</small></div><span class="price">$17.00</span><button class="add" type="button" data-name="Meatball Sandwich" data-cents="1700">Add</button></div><div class="item"><div class="what"><b>Chicken Parmigiano Sandwich</b><small>Breaded chicken breast, mozzarella, basil pesto, ciabatta</small></div><span class="price">$15.00</span><button class="add" type="button" data-name="Chicken Parmigiano Sandwich" data-cents="1500">Add</button></div><div class="item"><div class="what"><b>Truffle &amp; Tartufo Risotto</b><small>Risotto, gourmet mushroom blend, truffle oil</small></div><span class="price">$19.00</span><button class="add" type="button" data-name="Truffle &amp; Tartufo Risotto" data-cents="1900">Add</button></div><div class="item"><div class="what"><b>Pagnottiello Caprese</b><small>Freshly baked bread, fior di latte, arugula, chopped artichokes, roma tomatoes, cold-pressed olive oil</small></div><span class="price">$18.00</span><button class="add" type="button" data-name="Pagnottiello Caprese" data-cents="1800">Add</button></div></div><div class="menu-sec"><h3>Calzones</h3><div class="item"><div class="what"><b>Classico Calzone</b><small>Ricotta, fresh mozzarella, brushed with San Marzano tomato sauce, extra virgin olive oil</small></div><span class="price">$15.00</span><button class="add" type="button" data-name="Classico Calzone" data-cents="1500">Add</button></div><div class="item"><div class="what"><b>Lasagna Calzone</b><small>Meatballs, ricotta, fresh mozzarella, pecorino romano</small></div><span class="price">$17.00</span><button class="add" type="button" data-name="Lasagna Calzone" data-cents="1700">Add</button></div></div><div class="menu-sec"><h3>Kids Menu</h3><div class="item"><div class="what"><b>Spaghetti &amp; Meatballs</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Spaghetti &amp; Meatballs" data-cents="800">Add</button></div><div class="item"><div class="what"><b>Chicken Alfredo</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Chicken Alfredo" data-cents="800">Add</button></div><div class="item"><div class="what"><b>Personal Pepperoni Pizza</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Personal Pepperoni Pizza" data-cents="800">Add</button></div><div class="item"><div class="what"><b>Kids Cannoli</b></div><span class="price">$5.00</span><button class="add" type="button" data-name="Kids Cannoli" data-cents="500">Add</button></div><div class="item"><div class="what"><b>Cheese Ravioli</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Cheese Ravioli" data-cents="800">Add</button></div></div><div class="menu-sec"><h3>Bottles &amp; Cans</h3><div class="item"><div class="what"><b>Creature Comforts, Tropicália IPA, Athens, GA 16oz</b></div><span class="price">$12.00</span><button class="add" type="button" data-name="Creature Comforts, Tropicália IPA, Athens, GA 16oz" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Bud Light</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Bud Light" data-cents="800">Add</button></div><div class="item"><div class="what"><b>Sugarland Shine, Atlanta Braves Sweet Tea Lemonade</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Sugarland Shine, Atlanta Braves Sweet Tea Lemonade" data-cents="800">Add</button></div><div class="item"><div class="what"><b>Creature Comforts, Classic City Lager, Athens, GA 12oz</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Creature Comforts, Classic City Lager, Athens, GA 12oz" data-cents="800">Add</button></div><div class="item"><div class="what"><b>Miller Lite</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Miller Lite" data-cents="800">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="Amalfi Cucina + Mercato dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Amalfi Cucina + Mercato dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Amalfi Cucina + Mercato dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from Amalfi Cucina + Mercato on this website and pick it up at 17 Andrew Young International Blvd NE 2nd Floor.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Amalfi Cucina + Mercato gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
@@ -245,7 +273,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <ul class="hours-table"><li><span>Monday – Thursday</span><span>11:30 AM – 10:00 PM</span></li><li><span>Friday – Saturday</span><span>11:30 AM – 11:00 PM</span></li><li><span>Sunday</span><span>4:00 – 10:00 PM</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>17 Andrew Young International Blvd NE 2nd Floor</p>
       <p style="margin-top:12px"><a href="tel:4704506002">(470) 450-6002</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Amalfi%20Cucina%20%2B%20Mercato%2017%20Andrew%20Young%20International%20Blvd%20NE%202nd%20Floor%20Atlanta">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Amalfi%20Cucina%20%2B%20Mercato%2017%20Andrew%20Young%20International%20Blvd%20NE%202nd%20Floor%20Atlanta">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of Amalfi Cucina + Mercato" src="https://maps.google.com/maps?q=Amalfi+Cucina+%2B+Mercato+17+Andrew+Young+International+Blvd+NE+2nd+Floor+Atlanta&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:4704506002">Call</a>
 </nav>
 <script>
