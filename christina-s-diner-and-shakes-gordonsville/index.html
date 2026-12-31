@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Christina's Diner and Shakes — Gordonsville</title>
+<title>Christina&#x27;s Diner and Shakes — Gordonsville</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -179,83 +191,99 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 }
 </style>
 <style>:root{--amber:#7C701D;--amber-dk:#534B13;--clay:#534B13;--on-accent:#FFFFFF;--soft:#EFEAC8}</style>
-<meta name="prs-build" content="d993d2d39f524190ab120dcd00426b67">
+<meta name="prs-build" content="8b92bc47ff8b499da880ac911185e128">
 </head>
 <body>
 <div class="claim-topbar">
-  <span>Preview for Christina's Diner and Shakes, not live yet. If it doesn't bring you orders, it costs you nothing.</span>
+  <span>Preview for Christina&#x27;s Diner and Shakes, not live yet. If it doesn't bring you orders, it costs you nothing.</span>
   <a class="claim-btn" href="https://crm.pfdworks.com/w/start?site=christina-s-diner-and-shakes-gordonsville">Claim this website — get it live free</a>
 </div>
 <div class="topnav"><div class="topnav-inner">
-  <a class="brand" href="#">Christina's Diner and Shakes</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="brand" href="#">Christina&#x27;s Diner and Shakes</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
-  <div class="hero-photo" role="img" aria-label="Food at Christina's Diner and Shakes"></div>
+  <div class="hero-photo" role="img" aria-label="Food at Christina&#x27;s Diner and Shakes"></div>
   <div class="hero-inner">
     <div class="eyebrow">Gordonsville · Restaurant</div>
-    <h1>Christina's Diner and Shakes</h1>
+    <h1>Christina&#x27;s Diner and Shakes</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">Restaurant in Gordonsville — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>4.6★</b><span>314 Google<br>reviews</span></div>
+  <div class="seal"><b>4.6★</b><span>315 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>4 E Main St</b>Gordonsville</div>
-  <div><b>Monday: Closed</b>Hours below</div>
+  <div><b>Monday – Thursday: 7:00 AM – 7:00 PM</b>Hours below</div>
   <div><b>Order ahead for pickup</b>Straight from this website</div>
 </div></div>
 
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Gordonsville. Ordered in two taps.</h2>
-  <p>Christina's Diner and Shakes already has the food people come back for — 314 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>Christina&#x27;s Diner and Shakes already has the food people come back for — 315 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Gordonsville</h2><div class="review-grid"><blockquote>"I had the breakfast burrito. It was best I ever ate!!! I'm a tough judge."<footer>— James, Google review</footer></blockquote><blockquote>"Amazing burgers and service! Set up nice inside too."<footer>— TNcountrylife, Google review</footer></blockquote></div></div></section>
 
 
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="burger"><div class="scratch-prize"><small>You won</small><b>Free the main street classic</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="burger"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="Christina's Diner and Shakes dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Christina's Diner and Shakes dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Christina's Diner and Shakes dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>all-day breakfast</h3><div class="item"><div class="what"><b>the main street classic</b><small>2 eggs, bacon or sausage, toast &amp; fried potatoes</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="the main street classic" data-cents="999">Add</button></div><div class="item"><div class="what"><b>country ham breakfast</b><small>2 eggs, country ham &amp; biscuits</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="country ham breakfast" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>stack attack</b><small>3 fluffy pancakes, butter &amp; syrup</small></div><span class="price">$7.49</span><button class="add" type="button" data-name="stack attack" data-cents="749">Add</button></div><div class="item"><div class="what"><b>carthage junction omelette</b><small>Ham, cheese, peppers, onions &amp; fried potatoes</small></div><span class="price">$10.49</span><button class="add" type="button" data-name="carthage junction omelette" data-cents="1049">Add</button></div><div class="item"><div class="what"><b>biscuits &amp; gravy</b><small>Buttermilk biscuits smothered in sausage gravy</small></div><span class="price">$6.99</span><button class="add" type="button" data-name="biscuits &amp; gravy" data-cents="699">Add</button></div><div class="item"><div class="what"><b>french toast deluxe</b><small>Thick-cut French toast, powdered sugar, your choice of bacon or sausage</small></div><span class="price">$8.49</span><button class="add" type="button" data-name="french toast deluxe" data-cents="849">Add</button></div><div class="item"><div class="what"><b>breakfast burrito</b><small>Scrambled eggs, sausage, cheese, fried potatoes, peppers &amp; onions</small></div><span class="price">$8.99</span><button class="add" type="button" data-name="breakfast burrito" data-cents="899">Add</button></div></div><div class="menu-sec"><h3>sandwiches &amp; wraps</h3><div class="item"><div class="what"><b>philly cheesesteak</b><small>Sliced steak, grilled onions, peppers, mushrooms &amp; provolone on a hoagie roll</small></div><span class="price">$12.49</span><button class="add" type="button" data-name="philly cheesesteak" data-cents="1249">Add</button></div><div class="item"><div class="what"><b>grilled cheese deluxe</b><small>Add bacon or tomato + $2.00</small></div><span class="price">$6.49</span><button class="add" type="button" data-name="grilled cheese deluxe" data-cents="649">Add</button></div><div class="item"><div class="what"><b>BLT stacker</b><small>Bacon, lettuce, tomato, mayo</small></div><span class="price">$8.99</span><button class="add" type="button" data-name="BLT stacker" data-cents="899">Add</button></div><div class="item"><div class="what"><b>club sandwich</b><small>Turkey, ham, bacon, lettuce, tomato, mayo</small></div><span class="price">$10.49</span><button class="add" type="button" data-name="club sandwich" data-cents="1049">Add</button></div><div class="item"><div class="what"><b>fried chicken sandwich</b><small>Lettuce, pickles, mayo</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="fried chicken sandwich" data-cents="999">Add</button></div><div class="item"><div class="what"><b>chicken bacon ranch wrap</b><small>Grilled or crispy chicken, bacon, lettuce, cheese, ranch</small></div><span class="price">$10.49</span><button class="add" type="button" data-name="chicken bacon ranch wrap" data-cents="1049">Add</button></div></div><div class="menu-sec"><h3>kids menu</h3><div class="item"><div class="what"><b>kids cheeseburger &amp; fries</b><small>12 &amp; under, includes small drink</small></div><span class="price">$6.99</span><button class="add" type="button" data-name="kids cheeseburger &amp; fries" data-cents="699">Add</button></div><div class="item"><div class="what"><b>kids grilled cheese &amp; fries</b><small>12 &amp; under, includes small drink</small></div><span class="price">$5.99</span><button class="add" type="button" data-name="kids grilled cheese &amp; fries" data-cents="599">Add</button></div><div class="item"><div class="what"><b>kids chicken tenders &amp; fries</b><small>12 &amp; under, includes small drink</small></div><span class="price">$6.99</span><button class="add" type="button" data-name="kids chicken tenders &amp; fries" data-cents="699">Add</button></div><div class="item"><div class="what"><b>kids pancakes</b><small>12 &amp; under, includes small drink</small></div><span class="price">$5.49</span><button class="add" type="button" data-name="kids pancakes" data-cents="549">Add</button></div></div><div class="menu-sec"><h3>starters &amp; appetizers</h3><div class="item"><div class="what"><b>fried pickles</b></div><span class="price">$6.99</span><button class="add" type="button" data-name="fried pickles" data-cents="699">Add</button></div><div class="item"><div class="what"><b>loaded cheese fries</b><small>Cheese sauce, bacon, scallions</small></div><span class="price">$7.99</span><button class="add" type="button" data-name="loaded cheese fries" data-cents="799">Add</button></div><div class="item"><div class="what"><b>corn nuggets</b></div><span class="price">$6.49</span><button class="add" type="button" data-name="corn nuggets" data-cents="649">Add</button></div><div class="item"><div class="what"><b>fried mushrooms</b></div><span class="price">$6.49</span><button class="add" type="button" data-name="fried mushrooms" data-cents="649">Add</button></div><div class="item"><div class="what"><b>mozzarella sticks</b></div><span class="price">$5.99</span><button class="add" type="button" data-name="mozzarella sticks" data-cents="599">Add</button></div></div><div class="menu-sec"><h3>salads</h3><div class="item"><div class="what"><b>grilled chicken salad</b><small>Mixed greens, cheese, tomatoes, red onions, cucumbers, croutons</small></div><span class="price">$10.49</span><button class="add" type="button" data-name="grilled chicken salad" data-cents="1049">Add</button></div><div class="item"><div class="what"><b>fried chicken salad</b><small>Mixed greens, cheese, tomatoes, red onions, cucumbers, croutons</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="fried chicken salad" data-cents="1099">Add</button></div></div><div class="menu-sec"><h3>pizza</h3><div class="item"><div class="what"><b>cheese pizza</b><small>7&quot; personal 8.99, 14&quot; large 14.99</small></div><span class="price">$8.99</span><button class="add" type="button" data-name="cheese pizza" data-cents="899">Add</button></div><div class="item"><div class="what"><b>pepperoni pizza</b><small>7&quot; personal 9.99, 14&quot; large 15.99</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="pepperoni pizza" data-cents="999">Add</button></div><div class="item"><div class="what"><b>the tigers diet</b><small>Pepperoni, sausage, bacon, ham; 7&quot; personal 11.99, 14&quot; large 18.99</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="the tigers diet" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>supreme</b><small>Pepperoni, sausage, mushrooms, peppers, onions, green olives; 7&quot; personal 11.99, 14&quot; large 18.99</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="supreme" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>chicken bacon ranch</b><small>7&quot; personal 10.99, 14&quot; large 17.99</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="chicken bacon ranch" data-cents="1099">Add</button></div></div><div class="menu-sec"><h3>extras</h3><div class="item"><div class="what"><b>extra cheese</b></div><span class="price">$1.50</span><button class="add" type="button" data-name="extra cheese" data-cents="150">Add</button></div><div class="item"><div class="what"><b>toppings</b><small>each; Pepperoni, Sausage, Bacon, Ham, Mushrooms, Peppers, Onions, Green Olives, Tomatoes</small></div><span class="price">$1.25</span><button class="add" type="button" data-name="toppings" data-cents="125">Add</button></div></div><div class="menu-sec"><h3>shakes</h3><div class="item"><div class="what"><b>vanilla</b><small>hand-spun, old-school style</small></div><span class="price">$5.99</span><button class="add" type="button" data-name="vanilla" data-cents="599">Add</button></div><div class="item"><div class="what"><b>chocolate</b><small>hand-spun, old-school style</small></div><span class="price">$5.99</span><button class="add" type="button" data-name="chocolate" data-cents="599">Add</button></div><div class="item"><div class="what"><b>strawberry</b><small>hand-spun, old-school style</small></div><span class="price">$5.99</span><button class="add" type="button" data-name="strawberry" data-cents="599">Add</button></div><div class="item"><div class="what"><b>oreo</b><small>hand-spun, old-school style</small></div><span class="price">$6.49</span><button class="add" type="button" data-name="oreo" data-cents="649">Add</button></div></div><div class="menu-sec"><h3>desserts</h3><div class="item"><div class="what"><b>chocolate cake</b></div><span class="price">$5.99</span><button class="add" type="button" data-name="chocolate cake" data-cents="599">Add</button></div><div class="item"><div class="what"><b>hot fudge cake</b></div><span class="price">$6.49</span><button class="add" type="button" data-name="hot fudge cake" data-cents="649">Add</button></div><div class="item"><div class="what"><b>banana split</b></div><span class="price">$9.49</span><button class="add" type="button" data-name="banana split" data-cents="949">Add</button></div><div class="item"><div class="what"><b>slice of pie</b></div><span class="price">$5.49</span><button class="add" type="button" data-name="slice of pie" data-cents="549">Add</button></div><div class="item"><div class="what"><b>single scoop ice cream cone</b><small>strawberry or vanilla</small></div><span class="price">$2.99</span><button class="add" type="button" data-name="single scoop ice cream cone" data-cents="299">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="Christina&#x27;s Diner and Shakes dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Christina&#x27;s Diner and Shakes dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Christina&#x27;s Diner and Shakes dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
-  <p>Order from Christina's Diner and Shakes on this website and pick it up at 4 E Main St.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <p>Order from Christina&#x27;s Diner and Shakes on this website and pick it up at 4 E Main St.</p>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Christina&#x27;s Diner and Shakes gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
   <h2>Hours &amp; location</h2>
   <div class="visit-card">
     <div class="card">
-      <ul class="hours-table"><li><span>Monday</span><span>Closed</span></li><li><span>Tuesday – Saturday</span><span>7:00 AM – 7:00 PM</span></li><li><span>Sunday</span><span>Closed</span></li></ul>
+      <ul class="hours-table"><li><span>Monday – Thursday</span><span>7:00 AM – 7:00 PM</span></li><li><span>Friday – Saturday</span><span>7:00 AM – 8:00 PM</span></li><li><span>Sunday</span><span>Closed</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>4 E Main St</p>
       <p style="margin-top:12px"><a href="tel:6156838211">(615) 683-8211</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Christina%27s%20Diner%20and%20Shakes%204%20E%20Main%20St%20Gordonsville">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Christina%27s%20Diner%20and%20Shakes%204%20E%20Main%20St%20Gordonsville">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
-    <iframe loading="lazy" title="Map of Christina's Diner and Shakes" src="https://maps.google.com/maps?q=Christina%27s+Diner+and+Shakes+4+E+Main+St+Gordonsville&amp;output=embed"></iframe>
+    <iframe loading="lazy" title="Map of Christina&#x27;s Diner and Shakes" src="https://maps.google.com/maps?q=Christina%27s+Diner+and+Shakes+4+E+Main+St+Gordonsville&amp;output=embed"></iframe>
   </div>
 </section>
 
 <section class="faq" id="faq">
   <div class="eyebrow section-eyebrow">Good to know</div>
   <h2>Frequently asked questions</h2>
-  <details><summary>Where is Christina's Diner and Shakes?</summary><p>Christina's Diner and Shakes is at 4 E Main St.</p></details>
+  <details><summary>Where is Christina&#x27;s Diner and Shakes?</summary><p>Christina&#x27;s Diner and Shakes is at 4 E Main St.</p></details>
   <details><summary>What are the hours?</summary><p>The hours are listed above, under Hours &amp; location.</p></details>
   <details><summary>Can I order online?</summary><p>Yes. Tap Order now on this page, choose your food and pick it up.</p></details>
   <details><summary>Can I pick up my order?</summary><p>Yes. Order ahead here and pick it up at 4 E Main St.</p></details>
@@ -263,12 +291,12 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 
 <div class="preview-bar">
   <div class="preview-bar-inner">
-    <span>Website preview prepared for Christina's Diner and Shakes by <a href="https://pfdworks.com">Premium Restaurant Solutions</a> · Not live yet. If it doesn't bring you orders, it costs you nothing. This is what your site could look like this week.</span>
+    <span>Website preview prepared for Christina&#x27;s Diner and Shakes by <a href="https://pfdworks.com">Premium Restaurant Solutions</a> · Not live yet. If it doesn't bring you orders, it costs you nothing. This is what your site could look like this week.</span>
     <a class="claim-btn" href="https://crm.pfdworks.com/w/start?site=christina-s-diner-and-shakes-gordonsville">Claim this website — get it live free</a>
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:6156838211">Call</a>
 </nav>
 <script>
