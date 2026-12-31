@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -179,7 +191,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 }
 </style>
 <style>:root{--amber:#956A23;--amber-dk:#6B4D19;--clay:#6B4D19;--on-accent:#FFFFFF;--soft:#EFE0C8}</style>
-<meta name="prs-build" content="1796010cf86940569819deb1f38a7db8">
+<meta name="prs-build" content="43cebdad1d344de69676280a1d7b356b">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,7 +200,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">Chimac</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
   <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
@@ -202,7 +214,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>4.5★</b><span>141 Google<br>reviews</span></div>
+  <div class="seal"><b>4.5★</b><span>144 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>203 Opelika Rd</b>Auburn</div>
@@ -213,14 +225,14 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Auburn. Ordered in two taps.</h2>
-  <p>Chimac already has the food people come back for — 141 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>Chimac already has the food people come back for — 144 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Auburn</h2><div class="review-grid"><blockquote>"I had the pleasure of visiting Chimac on the first day of its soft opening with a friend😁 Despite the kiosk menu lacking some pictures due to the soft opening, the owner provided excellent explanations."<footer>— star별, Google review</footer></blockquote><blockquote>"We came here for valentine’s dinner. I am an Asian and my husband is an American. When I look at the menu , I was thinking will be just ordinary flavor."<footer>— MARIA, Google review</footer></blockquote></div></div></section>
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Sweet and spicy boneless chicken</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Rice cakes</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Ipa</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Buldak chicken (k-plate)</b><span>named in 1 recent Google review</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="bbq"><div class="scratch-prize"><small>You won</small><b>Free sweet and spicy boneless chicken</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="bbq"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
@@ -237,12 +249,28 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
 
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Chimac gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
+
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
   <h2>Hours &amp; location</h2>
   <div class="visit-card">
     <div class="card">
-      <ul class="hours-table"><li><span>Monday – Wednesday</span><span>11:00 AM – 2:30 PM, 4:30 – 10:00 PM</span></li><li><span>Thursday – Friday</span><span>11:00 AM – 2:30 PM, 4:30 – 11:00 PM</span></li><li><span>Saturday</span><span>12:00 – 10:30 PM</span></li><li><span>Sunday</span><span>Closed</span></li></ul>
+      <ul class="hours-table"><li><span>Monday – Wednesday</span><span>11:00 AM – 2:30 PM, 4:30 – 10:00 PM</span></li><li><span>Thursday – Friday</span><span>11:00 AM – 2:30 PM, 4:30 – 11:00 PM</span></li><li><span>Saturday</span><span>12:00 – 11:00 PM</span></li><li><span>Sunday</span><span>Closed</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>203 Opelika Rd</p>
       <p style="margin-top:12px"><a href="tel:3342090520">(334) 209-0520</a></p>
       <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Chimac%20203%20Opelika%20Rd%20Auburn">Get directions</a></p>

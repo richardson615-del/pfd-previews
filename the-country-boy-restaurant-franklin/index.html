@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -178,8 +190,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   .btn-call{border:1.5px solid var(--ink);color:var(--ink)}
 }
 </style>
-<style>:root{--amber:#AE3929;--amber-dk:#842C1F;--clay:#842C1F;--on-accent:#FFFFFF;--soft:#EFCDC8}</style>
-<meta name="prs-build" content="540dc8a41b1d4a8995aa1b102776b351">
+
+<meta name="prs-build" content="f5ab11e7a16d416d9a87a17ed42c9fcc">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">The Country Boy Restaurant</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at The Country Boy Restaurant"></div>
@@ -198,11 +210,11 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>The Country Boy Restaurant</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">American in Franklin — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
-  <div class="seal"><b>4.5★</b><span>770 Google<br>reviews</span></div>
+  <div class="seal"><b>4.5★</b><span>768 Google<br>reviews</span></div>
 </header>
 <div class="infostrip"><div class="infostrip-inner">
   <div><b>4141 Old Hillsboro Rd</b>Franklin</div>
@@ -213,29 +225,45 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Franklin. Ordered in two taps.</h2>
-  <p>The Country Boy Restaurant already has the food people come back for — 770 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>The Country Boy Restaurant already has the food people come back for — 768 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
-<section class="reviews"><div style="max-width:980px;margin:0 auto"><div class="eyebrow section-eyebrow">What locals say</div><h2>Already loved in Franklin</h2><div class="review-grid"><blockquote>"The perfect old school breakfast spot! So happy we found this gem. Staff was so friendly and helpful, the atmosphere is like going back in time."<footer>— Karen, Google review</footer></blockquote><blockquote>"I’m officially adding this spot to the top five places I’ve ever reviewed."<footer>— Melody, Google review</footer></blockquote></div></div></section>
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Early riser</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Frito chili pie</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Peanut butter pie</b><span>named in 1 recent Google review</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="burger"><div class="scratch-prize"><small>You won</small><b>Free early riser</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="burger"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="The Country Boy Restaurant dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>Plates</h3><div class="item"><div class="what"><b>Country Boy Breakfast</b><small>Two eggs, sausage patties or bacon, biscuit or toast, with white sausage gravy. Sub country ham $1.99</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="Country Boy Breakfast" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>The Fernvale</b><small>Two slices of Texas toast soaked in our specialty egg wash, fried until golden brown. Choice of sausage patties or bacon</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="The Fernvale" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>The Early Riser</b><small>Two eggs over Country Boy potatoes with a slice of sourdough toast and avocado.</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="The Early Riser" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>Biscuits &amp; Gravy</b><small>One large biscuit split open, covered with homemade sausage gravy.</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Biscuits &amp; Gravy" data-cents="999">Add</button></div><div class="item"><div class="what"><b>The Natchez</b><small>Vanilla Greek yogurt, oat granola, honey, and seasonal fruit.</small></div><span class="price">$5.99</span><button class="add" type="button" data-name="The Natchez" data-cents="599">Add</button></div><div class="item"><div class="what"><b>Avocado Toast</b><small>Sourdough bread with a generous smear of guacamole, topped with sliced avocado and egg.</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="Avocado Toast" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>The Hillsboro</b><small>Two eggs, grits, Country Boy potatoes or fruit, choice of sausage patties or bacon, served with sausage gravy and a home</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="The Hillsboro" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>The Johnny Cake</b><small>Two buttermilk pancakes (as big as your face) with choice of sausage patties or bacon. Add blueberries or chocolate chip</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="The Johnny Cake" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Backyard Bennie</b><small>Two slices of fried green tomatoes (breaded), topped with a poached egg and thick-sliced country ham, drizzled with holl</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="Backyard Bennie" data-cents="1099">Add</button></div></div><div class="menu-sec"><h3>Omelets</h3><div class="item"><div class="what"><b>The Basic</b><small>Your choice of Swiss, cheddar, or American.</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="The Basic" data-cents="999">Add</button></div><div class="item"><div class="what"><b>The Leipers</b><small>Choice of Swiss, cheddar, or American. Choice of sausage, bacon, or ham.</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="The Leipers" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Kitchen Sink</b><small>Diced onion, pepper, tomatoes, and mushrooms with cheese (Swiss, cheddar, or American). Add bacon, sausage, or ham $1.99</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Kitchen Sink" data-cents="999">Add</button></div></div><div class="menu-sec"><h3>Fixin’s</h3><div class="item"><div class="what"><b>One egg</b></div><span class="price">$1.99</span><button class="add" type="button" data-name="One egg" data-cents="199">Add</button></div><div class="item"><div class="what"><b>Country ham</b></div><span class="price">$4.99</span><button class="add" type="button" data-name="Country ham" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Bacon</b></div><span class="price">$3.79</span><button class="add" type="button" data-name="Bacon" data-cents="379">Add</button></div><div class="item"><div class="what"><b>Sausage</b></div><span class="price">$3.79</span><button class="add" type="button" data-name="Sausage" data-cents="379">Add</button></div><div class="item"><div class="what"><b>Country Boy potatoes</b></div><span class="price">$3.49</span><button class="add" type="button" data-name="Country Boy potatoes" data-cents="349">Add</button></div><div class="item"><div class="what"><b>Stone-ground grits</b></div><span class="price">$3.99</span><button class="add" type="button" data-name="Stone-ground grits" data-cents="399">Add</button></div><div class="item"><div class="what"><b>White sausage gravy</b></div><span class="price">$3.99</span><button class="add" type="button" data-name="White sausage gravy" data-cents="399">Add</button></div><div class="item"><div class="what"><b>Toast or biscuit</b></div><span class="price">$2.99</span><button class="add" type="button" data-name="Toast or biscuit" data-cents="299">Add</button></div><div class="item"><div class="what"><b>One pancake</b></div><span class="price">$4.99</span><button class="add" type="button" data-name="One pancake" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Seasonal fresh fruit</b></div><span class="price">$4.49</span><button class="add" type="button" data-name="Seasonal fresh fruit" data-cents="449">Add</button></div></div><div class="menu-sec"><h3>Appetizers &amp; Salads</h3><div class="item"><div class="what"><b>Fried Pickles</b><small>Sliced pickles, hand-breaded to order, with ranch.</small></div><span class="price">$8.99</span><button class="add" type="button" data-name="Fried Pickles" data-cents="899">Add</button></div><div class="item"><div class="what"><b>Chili &amp; Cheese Tater Tots</b><small>Crispy tots smothered in homemade chili and cheese.</small></div><span class="price">$7.99</span><button class="add" type="button" data-name="Chili &amp; Cheese Tater Tots" data-cents="799">Add</button></div><div class="item"><div class="what"><b>Hand-Breaded Onion Rings</b><small>Housemade, hand-breaded to order.</small></div><span class="price">$6.99</span><button class="add" type="button" data-name="Hand-Breaded Onion Rings" data-cents="699">Add</button></div><div class="item"><div class="what"><b>Frito Pie</b><small>Frito-Lay corn chips topped with homemade chili, onions, and cheese.</small></div><span class="price">$6.99</span><button class="add" type="button" data-name="Frito Pie" data-cents="699">Add</button></div><div class="item"><div class="what"><b>House Salad</b><small>Fresh, crisp greens tossed with a seasonal veggie mix, with your choice of dressing.</small></div><span class="price">$4.99</span><button class="add" type="button" data-name="House Salad" data-cents="499">Add</button></div><div class="item"><div class="what"><b>Cobb Salad</b><small>Mixed greens, diced tomatoes, avocado, bacon, hard-boiled egg, blue cheese crumbles. Add two fried chicken tenders $3.99</small></div><span class="price">$9.99</span><button class="add" type="button" data-name="Cobb Salad" data-cents="999">Add</button></div><div class="item"><div class="what"><b>Chicken Salad Salad</b><small>Our housemade chicken salad served on our house salad with your choice of dressing.</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="Chicken Salad Salad" data-cents="1199">Add</button></div></div><div class="menu-sec"><h3>Main Fixin’s</h3><div class="item"><div class="what"><b>Double Cheeseburger</b><small>Two smash burger patties with your choice of Swiss, American, or cheddar cheese, topped with lettuce, tomato, onion, and</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Double Cheeseburger" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Mississippi Delta Floating Burger</b><small>4 oz. patty with mustard and coleslaw, floating in homemade chili. Served with fries.</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="Mississippi Delta Floating Burger" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Philly Cheesesteak</b><small>Thinly sliced, juicy steak grilled to perfection with sautéed onions and bell peppers, topped with your choice of melted</small></div><span class="price">$12.99</span><button class="add" type="button" data-name="Philly Cheesesteak" data-cents="1299">Add</button></div><div class="item"><div class="what"><b>Nashville Hot Chicken Sandwich</b><small>Three Nashville hot chicken tenders served on Texas toast with spicy ranch, pickles, and hot honey. Served with fries.</small></div><span class="price">$14.99</span><button class="add" type="button" data-name="Nashville Hot Chicken Sandwich" data-cents="1499">Add</button></div><div class="item"><div class="what"><b>Chicken Salad Sandwich</b><small>A blend of tender, seasoned chicken with sweet dried cranberries and crunchy pecans, folded into a creamy, tangy dressin</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="Chicken Salad Sandwich" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>BLT Sandwich</b><small>Bacon, lettuce, and tomato on Texas toast with bacon jam aioli. Served with chips.</small></div><span class="price">$10.99</span><button class="add" type="button" data-name="BLT Sandwich" data-cents="1099">Add</button></div><div class="item"><div class="what"><b>Fried Bologna Sandwich</b><small>Fried bologna on white bread, topped with lettuce, tomato, and mayo. Served with chips. Add cheese $0.99</small></div><span class="price">$11.99</span><button class="add" type="button" data-name="Fried Bologna Sandwich" data-cents="1199">Add</button></div><div class="item"><div class="what"><b>Grilled Cheese Chili Hot Dog</b><small>Two all-beef hot dogs with jalapeño cheese and homemade chili. Served with fries.</small></div><span class="price">$10.95</span><button class="add" type="button" data-name="Grilled Cheese Chili Hot Dog" data-cents="1095">Add</button></div><div class="item"><div class="what"><b>Chicken Tenders Basket</b><small>Four hand-breaded chicken tenders with choice of dipping sauce. Served with fries.</small></div><span class="price">$13.99</span><button class="add" type="button" data-name="Chicken Tenders Basket" data-cents="1399">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="The Country Boy Restaurant dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from The Country Boy Restaurant on this website and pick it up at 4141 Old Hillsboro Rd.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and The Country Boy Restaurant gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
@@ -245,7 +273,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <ul class="hours-table"><li><span>Monday – Wednesday</span><span>7:00 AM – 2:00 PM</span></li><li><span>Thursday – Saturday</span><span>7:00 AM – 2:00 PM, 5:00 – 9:00 PM</span></li><li><span>Sunday</span><span>7:00 AM – 2:00 PM</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>4141 Old Hillsboro Rd</p>
       <p style="margin-top:12px"><a href="tel:6156143149">(615) 614-3149</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/The%20Country%20Boy%20Restaurant%204141%20Old%20Hillsboro%20Rd%20Franklin">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/The%20Country%20Boy%20Restaurant%204141%20Old%20Hillsboro%20Rd%20Franklin">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of The Country Boy Restaurant" src="https://maps.google.com/maps?q=The+Country+Boy+Restaurant+4141+Old+Hillsboro+Rd+Franklin&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:6156143149">Call</a>
 </nav>
 <script>

@@ -27,9 +27,21 @@ h1{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:upperca
 .topnav{position:sticky;top:0;z-index:25;background:var(--paper);border-bottom:1px solid var(--line)}
 .topnav-inner{max-width:1040px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .topnav .brand{font-family:'Oswald',Impact,sans-serif;font-weight:700;text-transform:uppercase;font-size:1.15rem;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.92rem;margin-left:18px}
+.topnav nav{white-space:nowrap}
+.topnav nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.86rem;margin-left:14px}
 .topnav .btn{padding:10px 18px;font-size:.8rem;white-space:nowrap}
 .card a:not(.btn){color:var(--clay);font-weight:600}
+/* The pages the full site has (2026-12-30, Matt: "do the one page but have
+   it show all the options that the multi page will have"). Each card says
+   what that page does for the owner; nothing here is a claim about the
+   restaurant, so there is nothing to make up. */
+.pages-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:28px}
+.page-card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:20px 20px 18px;scroll-margin-top:84px}
+.page-card h3{font-family:'Oswald',Impact,sans-serif;text-transform:uppercase;letter-spacing:.02em;font-size:1.15rem;margin-bottom:8px}
+.page-card p{font-size:.94rem;opacity:.86;line-height:1.5}
+.page-card .tag{display:block;margin-top:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--clay)}
+@media (max-width:900px){.pages-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.pages-grid{grid-template-columns:1fr}}
 /* Info strip under the hero */
 .infostrip{background:var(--clay);color:#fff}
 .infostrip-inner{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr)}
@@ -179,7 +191,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 }
 </style>
 <style>:root{--amber:#AE5A29;--amber-dk:#84451F;--clay:#84451F;--on-accent:#FFFFFF;--soft:#EFD6C8}</style>
-<meta name="prs-build" content="a73810186d134e5a970d1d72cce5dfbe">
+<meta name="prs-build" content="7aaaab30df5c4f0eb631c4897a0f1edd">
 </head>
 <body>
 <div class="claim-topbar">
@@ -188,8 +200,8 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 </div>
 <div class="topnav"><div class="topnav-inner">
   <a class="brand" href="#">Gasthaus Tirol</a>
-  <nav><a href="#menu">Menu</a><a href="#about">About</a><a href="#order">Hours &amp; Location</a><a href="#faq">FAQ</a></nav>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <nav><a href="#menu">Menu</a><a href="#pg-drinks">Drinks</a><a href="#pg-specials">Specials</a><a href="#pg-events">Events</a><a href="#pg-reserve">Reserve</a><a href="#pg-parties">Parties</a><a href="#pg-catering">Catering</a><a href="#pg-jobs">Jobs</a><a href="#faq">FAQ</a><a href="#pg-blog">Blog</a></nav>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></div>
 <header class="hero has-photo">
   <div class="hero-photo" role="img" aria-label="Food at Gasthaus Tirol"></div>
@@ -198,7 +210,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
     <h1>Gasthaus Tirol</h1>
     <p style="max-width:520px;font-size:1.1rem;opacity:.94">German in Cumming — now taking orders straight from your own website.</p>
     <div class="ctas">
-      <a class="btn btn-primary" href="#menu">Order online</a>
+      <a class="btn btn-primary" href="#order">Order online</a>
       <a class="btn btn-ghost" href="#order">Order catering</a>
     </div>
   </div>
@@ -213,29 +225,45 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
 <section class="about" id="about">
   <div class="eyebrow section-eyebrow">About</div>
   <h2>Made in Cumming. Ordered in two taps.</h2>
-  <p>German & other European fare, plus big draft brews served in a small, chill spot with a beer garden. Gasthaus Tirol already has the food people come back for — 906 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
+  <p>Gasthaus Tirol already has the food people come back for — 906 Google reviews say so. This site puts a direct Order Online button in front of every customer who searches for you. Pickup orders cost you nothing.</p>
 </section>
 
 
 
-<section><div class="eyebrow section-eyebrow">What people rave about</div><h2>The dishes your customers name</h2><div class="raves"><div class="rave"><b>Apfel strudel</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Schwarzwald kirschtorte</b><span>named in 1 recent Google review</span></div><div class="rave"><b>Der stiefel</b><span>named in 1 recent Google review</span></div></div></section>
 
-<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="stars"><div class="scratch-prize"><small>You won</small><b>Free apfel strudel</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
+
+<section class="scratch"><div class="eyebrow section-eyebrow">Scratch &amp; win</div><h2>Give your customers a reason to come back</h2><div class="scratch-card" data-theme="stars"><div class="scratch-prize"><small>You won</small><b>A free side</b><span>on your next order</span></div><canvas aria-label="Scratch to reveal"></canvas></div><p class="demo-note">Sample prize for this preview. On your live site you choose the prize, or switch the card off.</p></section>
 
 <section id="menu">
   <div class="eyebrow section-eyebrow">The menu</div>
-  <h2>Your menu, ready to order</h2>
-  <div class="menu-grid with-list"><div class="dish"><img src="photo-2.jpg" alt="Gasthaus Tirol dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Gasthaus Tirol dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Gasthaus Tirol dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
-  <div class="menu-sec"><h3>Starters</h3><div class="item"><div class="what"><b>Pretzel &amp; Sausage</b><small>with German Mustard &amp; Choice of One Knockwurst, Bratwurst or Debrezina</small></div><span class="price">$7.50</span><button class="add" type="button" data-name="Pretzel &amp; Sausage" data-cents="750">Add</button></div><div class="item"><div class="what"><b>Soft Pretzel</b></div><span class="price">$3.50</span><button class="add" type="button" data-name="Soft Pretzel" data-cents="350">Add</button></div><div class="item"><div class="what"><b>Giant Bavarian Pretzel</b></div><span class="price">$12.00</span><button class="add" type="button" data-name="Giant Bavarian Pretzel" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Potato Pancakes</b><small>with Sour Cream &amp; Apple Sauce</small></div><span class="price">$8.00</span><button class="add" type="button" data-name="Potato Pancakes" data-cents="800">Add</button></div></div><div class="menu-sec"><h3>Soups &amp; Salads</h3><div class="item"><div class="what"><b>Large House Salad</b><small>Lettuce, tomato, pickled red &amp; white cabbage, carrots and pickled cucumbers.</small></div><span class="price">$11.00</span><button class="add" type="button" data-name="Large House Salad" data-cents="1100">Add</button></div><div class="item"><div class="what"><b>Large Greek or Ceasar Salad</b></div><span class="price">$13.00</span><button class="add" type="button" data-name="Large Greek or Ceasar Salad" data-cents="1300">Add</button></div><div class="item"><div class="what"><b>Add Grilled Chicken</b></div><span class="price">$6.00</span><button class="add" type="button" data-name="Add Grilled Chicken" data-cents="600">Add</button></div><div class="item"><div class="what"><b>Add Smoked Salmon</b></div></div><div class="item"><div class="what"><b>Wurstsalat</b><small>Assorted sausages, potatoes, dill pickle in a vinaigrette dressing nestled on a bed of lettuce</small></div><span class="price">$13.00</span><button class="add" type="button" data-name="Wurstsalat" data-cents="1300">Add</button></div><div class="item"><div class="what"><b>Soup of the Day</b></div><span class="price">$8.00</span><button class="add" type="button" data-name="Soup of the Day" data-cents="800">Add</button></div><div class="item"><div class="what"><b>Goulash Soup</b><small>Beef with spicy Hungarian paprika, potatoes, carrots &amp; celery</small></div><span class="price">$8.00</span><button class="add" type="button" data-name="Goulash Soup" data-cents="800">Add</button></div><div class="item"><div class="what"><b>Soup and House Salad</b></div><span class="price">$12.00</span><button class="add" type="button" data-name="Soup and House Salad" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Goulash Soup &amp; House Salad</b></div><span class="price">$12.00</span><button class="add" type="button" data-name="Goulash Soup &amp; House Salad" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Soup &amp; 1/2 Sandwich</b></div><span class="price">$12.00</span><button class="add" type="button" data-name="Soup &amp; 1/2 Sandwich" data-cents="1200">Add</button></div></div><div class="menu-sec"><h3>Sandwiches</h3><div class="item"><div class="what"><b>ChickenSchnitzel</b><small>Sauteed breaded chicken breast</small></div><span class="price">$11.00</span><button class="add" type="button" data-name="ChickenSchnitzel" data-cents="1100">Add</button></div><div class="item"><div class="what"><b>Reuben on Rye</b><small>Corned beef, sauerkraut, Swiss cheese and Thousand Island dressing</small></div><span class="price">$15.00</span><button class="add" type="button" data-name="Reuben on Rye" data-cents="1500">Add</button></div><div class="item"><div class="what"><b>Ham &amp; Cheese</b><small>Black Forest ham, Swiss cheese, mayo and mustard</small></div><span class="price">$9.00</span><button class="add" type="button" data-name="Ham &amp; Cheese" data-cents="900">Add</button></div><div class="item"><div class="what"><b>Bratwurst or Knockwurst</b><small>On a fresh broetchen &amp; sauerkraut</small></div><span class="price">$12.00</span><button class="add" type="button" data-name="Bratwurst or Knockwurst" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Turkey Reuben</b><small>Smoked turkey, sauerkraut, Swiss cheese, Mustard, Thousand Island dressing</small></div><span class="price">$13.00</span><button class="add" type="button" data-name="Turkey Reuben" data-cents="1300">Add</button></div><div class="item"><div class="what"><b>Leberwurst Sandwich</b><small>Rich creamy Liverwurst with lettuce and tomato</small></div><span class="price">$12.00</span><button class="add" type="button" data-name="Leberwurst Sandwich" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Gyro Wrap</b><small>Lamb wrapped in pita, with tomato, onion, lettuce &amp; Tzatziki sauce.</small></div><span class="price">$12.00</span><button class="add" type="button" data-name="Gyro Wrap" data-cents="1200">Add</button></div><div class="item"><div class="what"><b>Build a Burger</b><small>Served with your choice of with Lettuce, Tomato &amp; Onion. Options (0.50 each): Bacon, Swiss Cheese, Pepper Jack Cheese, H</small></div><span class="price">$12.00</span><button class="add" type="button" data-name="Build a Burger" data-cents="1200">Add</button></div></div><div class="menu-sec"><h3>Side Items</h3><div class="item"><div class="what"><b>Sauerkraut</b></div></div><div class="item"><div class="what"><b>Red Cabbage</b></div></div><div class="item"><div class="what"><b>Spatzle</b></div></div><div class="item"><div class="what"><b>Pommes Frites</b></div></div><div class="item"><div class="what"><b>Potato Salad</b></div></div><div class="item"><div class="what"><b>Cole Slaw</b></div></div><div class="item"><div class="what"><b>Potato Chips</b></div></div></div><div class="menu-sec"><h3>Beverages</h3><div class="item"><div class="what"><b>Coke</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Coke" data-cents="295">Add</button></div><div class="item"><div class="what"><b>Diet Coke</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Diet Coke" data-cents="295">Add</button></div><div class="item"><div class="what"><b>Coke Zero</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Coke Zero" data-cents="295">Add</button></div><div class="item"><div class="what"><b>Ginger ale</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Ginger ale" data-cents="295">Add</button></div><div class="item"><div class="what"><b>Sprite</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Sprite" data-cents="295">Add</button></div><div class="item"><div class="what"><b>Sprite Zero</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Sprite Zero" data-cents="295">Add</button></div><div class="item"><div class="what"><b>Orange</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Orange" data-cents="295">Add</button></div><div class="item"><div class="what"><b>Apple Juice</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Apple Juice" data-cents="295">Add</button></div><div class="item"><div class="what"><b>Ice Tea</b></div><span class="price">$2.95</span><button class="add" type="button" data-name="Ice Tea" data-cents="295">Add</button></div></div>
-  <p class="menu-note">Read from the menu posted on your Google listing. Tap Add to try an order. We confirm every item and price with you before anything goes live.</p>
+  <h2>Your food, front and center</h2>
+  <div class="menu-grid "><div class="dish"><img src="photo-2.jpg" alt="Gasthaus Tirol dish photo"><div class="pad"><h3>House favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-3.jpg" alt="Gasthaus Tirol dish photo"><div class="pad"><h3>Local pick</h3><p>Straight from your kitchen — with your names and prices.</p></div></div><div class="dish"><img src="photo-4.jpg" alt="Gasthaus Tirol dish photo"><div class="pad"><h3>Customer favorite</h3><p>Straight from your kitchen — with your names and prices.</p></div></div></div>
+  
+  <p class="menu-note">This preview uses your public photos — your real menu, prices, and photos drop straight in.</p>
 </section>
 
 <section class="banner"><div class="banner-inner">
   <div class="eyebrow" style="color:#E9C98A">Order online</div>
   <h2>Pickup, ordered ahead</h2>
   <p>Order from Gasthaus Tirol on this website and pick it up at 310 Atlanta Rd.</p>
-  <a class="btn btn-primary" href="#menu">Order now</a>
+  <a class="btn btn-primary" href="#order">Order now</a>
 </div></section>
+
+<section class="pages" id="pages">
+  <div class="eyebrow section-eyebrow">Included with your website</div>
+  <h2>Every page a restaurant site needs</h2>
+  <p style="max-width:640px">This preview is one page. Claim it and Gasthaus Tirol gets the full site, with each of these as its own page alongside your menu and online ordering.</p>
+  <div class="pages-grid">
+    <div class="page-card" id="pg-drinks"><h3>Drinks</h3><p>Your drink list on its own page, from sweet tea to what is on tap, easy to change when the list does.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-specials"><h3>Specials</h3><p>Daily and weekly specials with prices, so regulars can check before they come in.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-events"><h3>Events</h3><p>Live music, game nights and holidays on a calendar, each with a button to reserve a table.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-reserve"><h3>Reserve</h3><p>Guests pick a party size, date and time and send you the request.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-parties"><h3>Parties</h3><p>Birthdays, showers and office parties. Guests give the date and headcount and you get the lead.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-catering"><h3>Catering</h3><p>A quote request with guest count, date and pickup or delivery, sent straight to you.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-jobs"><h3>Jobs</h3><p>List your openings and take applications without paying a job board.</p><span class="tag">Its own page on your live site</span></div>
+    <div class="page-card" id="pg-blog"><h3>Blog</h3><p>Short posts about your food and your town that help people find you on Google.</p><span class="tag">Its own page on your live site</span></div>
+  </div>
+</section>
 
 <section id="order">
   <div class="eyebrow section-eyebrow">Visit us</div>
@@ -245,7 +273,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
       <ul class="hours-table"><li><span>Monday</span><span>Closed</span></li><li><span>Tuesday – Thursday</span><span>11:00 AM – 2:00 PM, 5:00 – 9:00 PM</span></li><li><span>Friday – Saturday</span><span>11:00 AM – 2:00 PM, 5:00 – 10:00 PM</span></li><li><span>Sunday</span><span>11:00 AM – 2:00 PM, 5:00 – 9:00 PM</span></li></ul>
       <p style="margin-top:20px"><span class="eyebrow section-eyebrow">Address</span><br>310 Atlanta Rd</p>
       <p style="margin-top:12px"><a href="tel:7708447244">(770) 844-7244</a></p>
-      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#menu">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Gasthaus%20Tirol%20310%20Atlanta%20Rd%20Cumming">Get directions</a></p>
+      <p style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn btn-primary" href="#order">Order now</a><a class="btn" style="border:1.5px solid var(--clay);color:var(--clay)" href="https://www.google.com/maps/search/Gasthaus%20Tirol%20310%20Atlanta%20Rd%20Cumming">Get directions</a></p>
       <img src="/zuppler-logo.png" alt="Powered by Zuppler" class="zuppler-badge">
     </div>
     <iframe loading="lazy" title="Map of Gasthaus Tirol" src="https://maps.google.com/maps?q=Gasthaus+Tirol+310+Atlanta+Rd+Cumming&amp;output=embed"></iframe>
@@ -268,7 +296,7 @@ blockquote footer{margin-top:10px;font-size:.88rem;color:var(--sage);font-weight
   </div>
 </div>
 <nav class="action-bar" aria-label="Order">
-  <a class="btn btn-primary" href="#menu">Order online</a>
+  <a class="btn btn-primary" href="#order">Order online</a>
   <a class="btn btn-call" href="tel:7708447244">Call</a>
 </nav>
 <script>
